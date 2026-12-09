@@ -1,15 +1,17 @@
-import {GrassLesson} from './lesson.js?v=storybook-20261209-9';
-import {mountReadingGuide} from './reading-guide.js?v=storybook-20261209-9';
-import {spreads,words,tokenize} from './data.js?v=storybook-20261209-9';
-import {PaperScene} from './scene.js?v=storybook-20261209-9';
-import {VoicePlayer} from './audio.js?v=storybook-20261209-9';
-import {Garden} from './garden.js?v=storybook-20261209-9';
-import {mountMenu} from './menu.js?v=storybook-20261209-9';
-import {subscribeVolume} from './sound-settings.js?v=storybook-20261209-9';
+import {GrassLesson} from './lesson.js?v=storybook-20261209-10';
+import {mountReadingGuide} from './reading-guide.js?v=storybook-20261209-10';
+import {spreads,words,tokenize} from './data.js?v=storybook-20261209-10';
+import {PaperScene} from './scene.js?v=storybook-20261209-10';
+import {VoicePlayer} from './audio.js?v=storybook-20261209-10';
+import {Garden} from './garden.js?v=storybook-20261209-10';
+import {mountMenu} from './menu.js?v=storybook-20261209-10';
+import {subscribeVolume} from './sound-settings.js?v=storybook-20261209-10';
+import {BackgroundMusic} from './music.js?v=storybook-20261209-10';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let page=0,sentence=0,mode='cover',playing=false,demo=false,single=false,time=0,sentenceBase=0,scene,transition=false,viewEpoch=0;let toastTimer;
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3200)}
 const voice=await new VoicePlayer(reason=>{toast(reason==='blocked'?'請點一下播放鍵，開始聆聽。':'這段音訊暫時未能播放，請稍後重試。')}).init();const garden=new Garden(showWord,toast,()=>voice.stop());
 const guide=mountReadingGuide(voice);
+const music=new BackgroundMusic(voice.audio,()=>toast('背景音樂暫時未能播放，請在選單中重新開啟。'));
 const lesson=new GrassLesson(voice,showWord,direction=>turnLesson(direction));
 
 const pageTurnSound=new Audio('audio/page-turn.mp3');
@@ -84,6 +86,7 @@ function displayStoryPage(index){
 }
 async function enter(index){
  if(transition||index<0)return;
+ music.start();
  if(index>=spreads.length){await startGarden();return;}
  transition=true;
  stop();
@@ -195,6 +198,7 @@ function setLearningText(element,text){
 function showWord(word){pause();const d=words[word];$('#word-content').replaceChildren();const h=document.createElement('h2');setLearningText(h,word);const b=document.createElement('button');b.className='leaf pronounce';b.textContent='▶ 聽讀音';b.onclick=()=>readWord(word);const p=document.createElement('p');setLearningText(p,d.meaning);const pairs=document.createElement('div');pairs.className='pairs';d.pairs.forEach(w=>{const btn=document.createElement('button');btn.className='word';setLearningText(btn,w);btn.onclick=()=>readWord(w);pairs.append(btn)});const ex=document.createElement('p');setLearningText(ex,d.example);const eb=document.createElement('button');eb.className='leaf';eb.textContent='▶ 聽例句';eb.onclick=()=>voice.play('example:'+word,()=>{});$('#word-content').append(h,b,p,pairs,ex,eb);$('#word-dialog').showModal();}
 async function startGarden(){
  if(transition||mode==='garden')return;
+ music.start();
  garden.sounds.unlock();void garden.sounds.preload();
  const introduce=mode==='reader'&&page===spreads.length-1;
  transition=true;
@@ -237,6 +241,7 @@ async function startGarden(){
 }
 async function startLesson(){
  if(transition||mode==='lesson')return;
+ music.start();
  garden.sounds.stop();
  transition=true;stop();const epoch=viewEpoch,fromCover=mode==='cover';
  try{
@@ -434,7 +439,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();pageTurnSound.pause()}});
 $('#tutorial-yes').onclick=()=>guide.start(true);
 $('#tutorial-no').onclick=()=>guide.end();
-mountMenu($('#settings'),{
+const menu=mountMenu($('#settings'),{
  tutorial:()=>{
   stop();
   if(mode==='garden'||mode==='lesson'||page===spreads.length-1)$('.brand').click();
@@ -442,8 +447,9 @@ mountMenu($('#settings'),{
  },
  garden:startGarden,
  cover:()=>$('.brand').click(),
- music:()=>toast('背景音樂將使用老師稍後提供的檔案。')
+ music:()=>menu.setMusicEnabled(music.toggle())
 });
+menu.setMusicEnabled(music.enabled);
 const jumpToggle=$('#page-jump-toggle'),jumpList=$('#page-jump-list');
 function closePageJump(focus=false){jumpList.hidden=true;jumpToggle.setAttribute('aria-expanded','false');if(focus)jumpToggle.focus()}
 function syncPageJump(){
@@ -477,4 +483,4 @@ syncPageJump();
 renderText();
 prepareScene();
 // Read-only diagnostics for deterministic acceptance checks; no credentials or student data.
-window.storybook={get state(){return {page,sentence,time,playing,mode,gardenStep:garden.state.step,leafOrder:[...garden.state.order],leafCount:garden.state.count,lessonStep:lesson.step,lessonTime:lesson.time,lessonPlaying:lesson.playing,audio:{playing:voice.playing,src:voice.audio.currentSrc||voice.audio.src,time:voice.time,duration:Number.isFinite(voice.duration)?voice.duration:null}}},get scene(){return scene}};
+window.storybook={get state(){return {page,sentence,time,playing,mode,gardenStep:garden.state.step,leafOrder:[...garden.state.order],leafCount:garden.state.count,lessonStep:lesson.step,lessonTime:lesson.time,lessonPlaying:lesson.playing,music:{enabled:music.enabled,playing:music.playing,volume:music.audio.volume,src:music.audio.currentSrc||music.audio.src,loop:music.audio.loop},audio:{playing:voice.playing,src:voice.audio.currentSrc||voice.audio.src,time:voice.time,duration:Number.isFinite(voice.duration)?voice.duration:null}}},get scene(){return scene}};

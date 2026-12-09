@@ -1,4 +1,4 @@
-import {getVolume,setVolume,subscribeVolume} from './sound-settings.js?v=storybook-20261209-9';
+import {getVolume,setVolume,subscribeVolume} from './sound-settings.js?v=storybook-20261209-10';
 export function mountMenu(host,actions){
  const root=document.createElement('div');root.className='ux u475';
  root.innerHTML=`<div class="u475-sh"><button type="button" class="u475-tg" aria-haspopup="dialog" aria-expanded="false" aria-controls="storybook-menu"><span class="u475-lb">選單</span></button><div id="storybook-menu" class="u475-mn" role="dialog" aria-label="故事書選單" hidden><button type="button" class="u475-it" data-action="tutorial">閱讀教學</button><button type="button" class="u475-it" data-action="cover">返回封面</button><button type="button" class="u475-it" data-action="music">背景音樂</button><div class="volume-card"><label for="storybook-volume">音量 <output id="volume-value" for="storybook-volume"></output></label><input id="storybook-volume" type="range" min="0" max="100" step="1" aria-describedby="volume-hint"><p id="volume-hint">旁白與音效 · 調至 0 即靜音</p></div></div></div>`;
@@ -22,4 +22,5 @@ export function mountMenu(host,actions){
  });
  root.addEventListener('focusout',()=>requestAnimationFrame(()=>{if(open&&!root.contains(document.activeElement))setOpen(false)}));
  document.addEventListener('pointerdown',event=>{if(open&&!root.contains(event.target))setOpen(false)});
+ return {setMusicEnabled(enabled){const button=panel.querySelector('[data-action="music"]');button.textContent='背景音樂：'+(enabled?'開啟':'關閉');button.setAttribute('aria-pressed',String(enabled));}};
 }
