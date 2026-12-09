@@ -1,11 +1,11 @@
-import {LessonPaper} from './lesson-paper.js?v=storybook-20261209-10';
-import {GardenPaper} from './garden-paper.js?v=storybook-20261209-10';
-import {storyShots} from './story-shots.js?v=storybook-20261209-10';
-import {spreads} from './data.js?v=storybook-20261209-10';
+import {LessonPaper} from './lesson-paper.js?v=storybook-20261209-11';
+import {GardenPaper} from './garden-paper.js?v=storybook-20261209-11';
+import {storyShots} from './story-shots.js?v=storybook-20261209-11';
+import {spreads} from './data.js?v=storybook-20261209-11';
 import * as T from './vendor/three.module.js';
-import {cropPrint,loadGenerated,ensureSpreadAssets,loadImage,mapPrint,inkSample,printTexture} from './generated-assets.js?v=storybook-20261209-10';
-import {WholeActor} from './whole-actor.js?v=storybook-20261209-10';
-import {printedCard} from './printed-card.js?v=storybook-20261209-10';
+import {cropPrint,loadGenerated,ensureSpreadAssets,loadImage,mapPrint,inkSample,printTexture} from './generated-assets.js?v=storybook-20261209-11';
+import {WholeActor} from './whole-actor.js?v=storybook-20261209-11';
+import {printedCard} from './printed-card.js?v=storybook-20261209-11';
 import {Spring,smootherstep as ease} from './vendor/paper-motion.js';
 const paper='#fffaf0';
 const leafRib=new T.Vector3(-1,.68,0).normalize();

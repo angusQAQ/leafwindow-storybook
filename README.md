@@ -86,3 +86,7 @@ Three.js 負責有紙厚的花盆、交叉紙莖、鉸鏈字葉與書頁；Canva
 使用者指定 [Gentle Baby Sleep Lullaby Dream — alex-morgan](https://pixabay.com/zh/music/lullabies-gentle-baby-sleep-lullaby-dream-530944/)，來源頁標示 Pixabay Content License、AI generated 與 Content ID。授權與處理方式見 `licenses/pixabay-background-music.md`。
 
 開始閱讀或進入遊戲／教學後才載入音樂並循環播放；不增加首頁初始下載量。旁白播放時降低音樂音量，旁白停止後恢復。選單可開關背景音樂並記憶設定，整體音量滑桿也會調節音樂。切至背景分頁時暫停，回到頁面後恢復。網頁版使用約 2.1 MB 的 96 kbps 版本。
+
+## 分開調節音量
+
+選單提供旁白、背景音樂、操作音效三個獨立音量滑桿，各自保存設定。背景音樂滑桿預設 25%，播放增益上限也由 0.18 降至 0.12；預設實際輸出約 0.03，旁白期間再降至約 0.00875。調節背景音樂不會改變旁白或操作音效的音量。

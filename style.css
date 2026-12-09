@@ -264,3 +264,10 @@ body::before{filter:brightness(calc(1 - var(--story-night,0) * .29)) saturate(ca
 .volume-card input::-moz-range-thumb{width:25px;height:25px;border:2px solid #587245;border-radius:65% 20% 65% 20%;background:#c9da9f}
 .volume-card input:focus-visible{outline:3px solid #587b41;outline-offset:1px}
 .volume-card p{margin:0;font-size:13px;line-height:1.5;color:#405437}
+
+#settings .u475-mn{max-height:calc(100svh - 145px);overflow-y:auto;overscroll-behavior:contain}
+.volume-card{padding:18px 18px 17px;background-size:100% 100%}
+.volume-row+.volume-row{margin-top:6px}
+.volume-card input{height:38px;margin:0}
+.volume-card label{font-size:18px}
+.volume-card p{margin-top:4px}

@@ -1,4 +1,4 @@
-import {getVolume,subscribeVolume} from './sound-settings.js?v=storybook-20261209-10';
+import {getMusicVolume as getVolume,subscribeMusicVolume as subscribeVolume} from './sound-settings.js?v=storybook-20261209-11';
 const preference='leafwindow-music-enabled';
 export class BackgroundMusic{
  constructor(narration,onError=()=>{}){
@@ -14,7 +14,7 @@ export class BackgroundMusic{
  }
  updateLevel(smooth=false){
   if(this.fade&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(this.fade);
-  const target=getVolume()*(this.ducked?.07:.18);
+  const target=getVolume()*(this.ducked?.035:.12);
   if(!smooth||typeof requestAnimationFrame!=='function'){this.audio.volume=target;return;}
   const from=this.audio.volume,start=performance.now();
   const frame=now=>{const p=Math.min(1,(now-start)/450);this.audio.volume=from+(target-from)*p;if(p<1)this.fade=requestAnimationFrame(frame);};
