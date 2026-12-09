@@ -1,11 +1,11 @@
-import {LessonPaper} from './lesson-paper.js?v=storybook-20261209-8';
-import {GardenPaper} from './garden-paper.js?v=storybook-20261209-8';
-import {storyShots} from './story-shots.js?v=storybook-20261209-8';
-import {spreads} from './data.js?v=storybook-20261209-8';
+import {LessonPaper} from './lesson-paper.js?v=storybook-20261209-9';
+import {GardenPaper} from './garden-paper.js?v=storybook-20261209-9';
+import {storyShots} from './story-shots.js?v=storybook-20261209-9';
+import {spreads} from './data.js?v=storybook-20261209-9';
 import * as T from './vendor/three.module.js';
-import {cropPrint,loadGenerated,loadImage,mapPrint,inkSample,printTexture} from './generated-assets.js?v=storybook-20261209-8';
-import {WholeActor} from './whole-actor.js?v=storybook-20261209-8';
-import {printedCard} from './printed-card.js?v=storybook-20261209-8';
+import {cropPrint,loadGenerated,ensureSpreadAssets,loadImage,mapPrint,inkSample,printTexture} from './generated-assets.js?v=storybook-20261209-9';
+import {WholeActor} from './whole-actor.js?v=storybook-20261209-9';
+import {printedCard} from './printed-card.js?v=storybook-20261209-9';
 import {Spring,smootherstep as ease} from './vendor/paper-motion.js';
 const paper='#fffaf0';
 const leafRib=new T.Vector3(-1,.68,0).normalize();
@@ -40,8 +40,8 @@ export class PaperScene{
  this.skyDay=new T.Color('#fff7eb');this.skyNight=new T.Color('#a2b9ea');
  this.vistaDay=new T.Color('#ffffff');this.vistaNight=new T.Color('#6d8cb0');
  this.assets=await loadGenerated();
- const titlePrint=await loadImage('assets/ui/story-title.png');
- this.moonPrint=cropPrint(this.assets.images['balcony-moon'],0,0,1,1);
+ const titlePrint=await loadImage('assets/ui/story-title.webp');
+
  this.curtainPrints=[0,1].map(side=>cropPrint(this.assets.decor[0],side,0,2,1));this.assets.clay=inkSample(this.assets.plant[1]);this.assets.wood=inkSample(this.assets.environment[1]);this.assets.soil=inkSample(this.assets.plant[5]);this.book=new T.Group();this.scene.add(this.book);
  this.leftStack=new T.Group();this.book.add(this.leftStack);
  for(const side of [-1,1]){
@@ -74,6 +74,7 @@ export class PaperScene{
  ribbon.rotation.x=-Math.PI/2;ribbon.position.set(4.5,-.07,3.56);
  this.projected=new T.Vector3();this.shotView=new T.Vector3(0,1.75,1);this.fold=new Spring({value:0,hz:1.9,zeta:.58});this.fold.target=1;
  this.resize=()=>{this.needsCoverDraw=true;const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;this.camera.aspect=w/h;const distance=Math.max(14.5,24/this.camera.aspect);this.camera.position.set(0,2+distance*.43,distance*.9);this.camera.updateProjectionMatrix();this.renderer.setSize(w,h,false)};this.observer=new ResizeObserver(this.resize);this.observer.observe(host);this.resize();this.setSpread(0);return this;}
+ async ensureSpread(index){await ensureSpreadAssets(this.assets,index);if(index===7&&!this.moonPrint)this.moonPrint=cropPrint(this.assets.images['balcony-moon'],0,0,1,1);}
  makeHingedCover(title){
   const hinge=new T.Group();
   hinge.name='front-cover-hinge';

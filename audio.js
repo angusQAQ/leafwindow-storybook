@@ -1,5 +1,6 @@
+import {subscribeVolume} from './sound-settings.js?v=storybook-20261209-9';
 export class VoicePlayer{
- constructor(onMissing){this.audio=new Audio();this.audio.preload='auto';this.manifest={};this.onMissing=onMissing;this.token=0;}
+ constructor(onMissing){this.audio=new Audio();this.audio.preload='metadata';subscribeVolume(value=>{this.audio.volume=value});this.manifest={};this.onMissing=onMissing;this.token=0;}
  async init(){try{this.manifest=await (await fetch('audio/manifest.json',{cache:'no-store'})).json()}catch{}return this;}
  stop(){this.token++;this.audio.pause();this.audio.onended=null;this.audio.onerror=null;this.cancelSeek?.();}
  async metadata(){

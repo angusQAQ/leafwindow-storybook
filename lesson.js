@@ -1,10 +1,11 @@
-import {lessonSteps,lessonWords,lessonSources} from './lesson-data.js?v=storybook-20261209-8';
+import {lessonSteps,lessonWords,lessonSources} from './lesson-data.js?v=storybook-20261209-9';
 export class GrassLesson{
- constructor(voice,openWord){
+ constructor(voice,openWord,onNavigate){
   this.voice=voice;this.openWord=openWord;this.step=0;this.time=0;this.playing=false;this.epoch=0;
   this.root=document.querySelector('#etymology');this.controls=document.querySelector('#lesson-controls');
-  document.querySelector('#lesson-prev').onclick=()=>this.go(this.step-1);
-  document.querySelector('#lesson-next').onclick=()=>this.go(this.step+1);
+  this.navigate=onNavigate??(direction=>this.go(this.step+direction));
+  document.querySelector('#lesson-prev').onclick=()=>this.navigate(-1);
+  document.querySelector('#lesson-next').onclick=()=>this.navigate(1);
   document.querySelector('#lesson-play').onclick=()=>this.playing?this.pause():this.play();
   document.querySelector('#lesson-replay').onclick=()=>{this.time=0;this.play()};
   const sources=document.querySelector('#lesson-source-links');

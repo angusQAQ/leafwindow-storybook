@@ -1,6 +1,6 @@
 import * as T from './vendor/three.module.js';
-import {printedCard} from './printed-card.js?v=storybook-20261209-8';
-import {lessonWords} from './lesson-data.js?v=storybook-20261209-8';
+import {printedCard} from './printed-card.js?v=storybook-20261209-9';
+import {lessonWords} from './lesson-data.js?v=storybook-20261209-9';
 const clamp=x=>Math.max(0,Math.min(1,x));
 const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
 /* PAPER SPEC: one last spread, cream #fffaf0 paper; green #526e45 ink,
@@ -52,9 +52,10 @@ export class LessonPaper extends T.Group{
   }
   this.seal=add(1,archaic(true),2.7,-2.5,.12);
   this.kaishu=add(1,drawGlyph('艸'),2.8,2.3,.12);
-  this.component=add(2,drawGlyph('艹'),1.85,0,2.05,.06);
+  this.component=add(2,drawGlyph('艹'),1.85,0,1.35,.06);
   this.sound=add(2,drawGlyph('早'),2.3,0,.15,.05);
   this.sound.material[0].color.set('#b05e78');
+  this.assembled=add(2,drawGlyph('草',true),2.8,0,.15,.08);
   this.oldRadical=add(3,drawGlyph('艸'),2.8,-2.0,.12);
   this.newRadical=add(3,drawGlyph('艹'),2.5,2.2,.5);
   for(const [i,word] of lessonWords.entries()){
@@ -75,7 +76,7 @@ export class LessonPaper extends T.Group{
   }else if(step===1){
    this.seal.rotation.y=-.13;this.kaishu.rotation.x=-(1-ease((time-1.3)/1.1))*1.35;
   }else if(step===2){
-   const assemble=ease(time/3.7);this.component.position.x=-3.1*(1-assemble);this.sound.position.x=3.1*(1-assemble);
+   const assemble=ease(time/3.7);this.assembled.visible=assemble>=.995;this.component.visible=this.sound.visible=!this.assembled.visible;this.component.position.x=-3.1*(1-assemble);this.sound.position.x=3.1*(1-assemble);
    this.component.rotation.z=-(1-assemble)*.18;this.sound.rotation.z=(1-assemble)*.18;
   }else if(step===3){
    const fold=ease((time-1)/3.4);this.oldRadical.rotation.x=-fold*.73;

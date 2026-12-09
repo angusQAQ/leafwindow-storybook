@@ -1,6 +1,7 @@
-import {pourPose,particlePoint} from './planting-motion.js?v=storybook-20261209-8';
-import {loadImage,cropPrint} from './generated-assets.js?v=storybook-20261209-8';
-import {GardenState} from './data.js?v=storybook-20261209-8';
+import {pourPose,particlePoint} from './planting-motion.js?v=storybook-20261209-9';
+import {loadImage,cropPrint} from './generated-assets.js?v=storybook-20261209-9';
+import {GardenState} from './data.js?v=storybook-20261209-9';
+import {createGardenSounds} from './garden-sounds.js?v=storybook-20261209-9';
 
 const tools=['pot','soil','seed','fertilizer','water'];
 const names={pot:'花盆',soil:'泥土',seed:'種子',fertilizer:'肥料',water:'水壺',sun:'太陽'};
@@ -16,9 +17,11 @@ const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 const smooth=p=>p*p*(3-2*p);
 
 export class Garden {
- constructor(openWord,toast){
+ constructor(openWord,toast,onAction=()=>{}){
   this.openWord=openWord;
   this.toast=toast;
+  this.onAction=onAction;
+  this.sounds=createGardenSounds();
   this.canvas=document.querySelector('#garden-canvas');
   this.ctx=this.canvas.getContext('2d');
   this.stage=document.querySelector('#garden-stage');
@@ -33,12 +36,12 @@ export class Garden {
   document.querySelector('#skip-planting').onclick=()=>this.skipPlanting();
   this.reset();
   window.addEventListener('blur',()=>this.cancelDrag());
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)this.cancelDrag()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){this.cancelDrag();this.sounds.stop()}});
   this.loadPrints();
  }
  async loadPrints(){
   try{
-   const atlas=await loadImage('assets/generated/tools.png');
+   const atlas=await loadImage('assets/generated/tools.webp');
    this.prints=Array.from({length:6},(_,i)=>cropPrint(atlas,i%3,Math.floor(i/3),3,2));
    this.iconURLs=this.prints.map(canvas=>canvas.toDataURL());
    this.sun.innerHTML='<img src="'+this.iconURLs[5]+'" alt="">';
@@ -46,6 +49,7 @@ export class Garden {
   }catch(error){console.error(error);}
  }
  reset(){
+  this.sounds?.stop();
   this.cancelDrag();
   this.state=new GardenState(undefined,{potPlaced:true});
   this.selected=this.drag=this.effect=null;
@@ -53,6 +57,8 @@ export class Garden {
   this.update();
  }
  skipPlanting(){
+  this.onAction?.();
+  this.sounds?.stop();
   this.cancelDrag();
   this.selected=this.effect=null;
   this.target.classList.remove('garden-selected','garden-over');
@@ -112,6 +118,7 @@ export class Garden {
   };
   button.onpointerdown=event=>{
    if(this.drag||key!==this.state.expected||this.state.busy||event.button!==0)return;
+   this.sounds?.unlock();
    this.drag={key,id:event.pointerId,startX:event.clientX,startY:event.clientY,x:event.clientX,y:event.clientY};
    button.setPointerCapture(event.pointerId);
   };
@@ -145,6 +152,8 @@ export class Garden {
  }
  act(key,drop){
   if(document.querySelector('dialog[open]')||!this.state.act(key))return;
+  this.onAction?.();
+  if(this.sounds)this.sounds.play(key,matchMedia('(prefers-reduced-motion: reduce)').matches);
   const rect=this.stage.getBoundingClientRect();
   this.state.busy=true;
   this.selected=null;

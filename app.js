@@ -1,19 +1,20 @@
-import {GrassLesson} from './lesson.js?v=storybook-20261209-8';
-import {mountReadingGuide} from './reading-guide.js?v=storybook-20261209-8';
-import {spreads,words,tokenize} from './data.js?v=storybook-20261209-8';
-import {PaperScene} from './scene.js?v=storybook-20261209-8';
-import {VoicePlayer} from './audio.js?v=storybook-20261209-8';
-import {Garden} from './garden.js?v=storybook-20261209-8';
-import {mountMenu} from './menu.js?v=storybook-20261209-8';
+import {GrassLesson} from './lesson.js?v=storybook-20261209-9';
+import {mountReadingGuide} from './reading-guide.js?v=storybook-20261209-9';
+import {spreads,words,tokenize} from './data.js?v=storybook-20261209-9';
+import {PaperScene} from './scene.js?v=storybook-20261209-9';
+import {VoicePlayer} from './audio.js?v=storybook-20261209-9';
+import {Garden} from './garden.js?v=storybook-20261209-9';
+import {mountMenu} from './menu.js?v=storybook-20261209-9';
+import {subscribeVolume} from './sound-settings.js?v=storybook-20261209-9';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let page=0,sentence=0,mode='cover',playing=false,demo=false,single=false,time=0,sentenceBase=0,scene,transition=false,viewEpoch=0;let toastTimer;
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3200)}
-const voice=await new VoicePlayer(reason=>{toast(reason==='blocked'?'請點一下播放鍵，開始聆聽。':'這段音訊暫時未能播放，請稍後重試。')}).init();const garden=new Garden(showWord,toast);
+const voice=await new VoicePlayer(reason=>{toast(reason==='blocked'?'請點一下播放鍵，開始聆聽。':'這段音訊暫時未能播放，請稍後重試。')}).init();const garden=new Garden(showWord,toast,()=>voice.stop());
 const guide=mountReadingGuide(voice);
-const lesson=new GrassLesson(voice,showWord);
+const lesson=new GrassLesson(voice,showWord,direction=>turnLesson(direction));
 
 const pageTurnSound=new Audio('audio/page-turn.mp3');
-pageTurnSound.preload='auto';
-pageTurnSound.volume=.45;
+pageTurnSound.preload='metadata';
+subscribeVolume(value=>{pageTurnSound.volume=.45*value});
 function playPageTurn(){
  pageTurnSound.pause();
  pageTurnSound.currentTime=0;
@@ -63,6 +64,7 @@ async function turnPaper(direction){
  }
 }
 function displayStoryPage(index){
+ garden.sounds.stop();
  lesson.leave();
  $('.theatre').classList.remove('lesson-open');
  mode='reader';page=index;sentence=0;time=0;sentenceBase=0;single=false;
@@ -95,8 +97,9 @@ async function enter(index){
    cover.classList.remove('edge-hover');
    cover.classList.add('opening');
    const prepared=await prepareScene();
-   if(prepared)await scene.openCover(reducedMotion());
+   if(prepared){await scene.ensureSpread(index);await scene.openCover(reducedMotion());}
   }else if(mode==='reader'||mode==='garden'||mode==='lesson'){
+   await scene?.ensureSpread(index);
    await turnPaper(direction);
   }
   if(epoch!==viewEpoch)return;
@@ -192,6 +195,8 @@ function setLearningText(element,text){
 function showWord(word){pause();const d=words[word];$('#word-content').replaceChildren();const h=document.createElement('h2');setLearningText(h,word);const b=document.createElement('button');b.className='leaf pronounce';b.textContent='▶ 聽讀音';b.onclick=()=>readWord(word);const p=document.createElement('p');setLearningText(p,d.meaning);const pairs=document.createElement('div');pairs.className='pairs';d.pairs.forEach(w=>{const btn=document.createElement('button');btn.className='word';setLearningText(btn,w);btn.onclick=()=>readWord(w);pairs.append(btn)});const ex=document.createElement('p');setLearningText(ex,d.example);const eb=document.createElement('button');eb.className='leaf';eb.textContent='▶ 聽例句';eb.onclick=()=>voice.play('example:'+word,()=>{});$('#word-content').append(h,b,p,pairs,ex,eb);$('#word-dialog').showModal();}
 async function startGarden(){
  if(transition||mode==='garden')return;
+ garden.sounds.unlock();void garden.sounds.preload();
+ const introduce=mode==='reader'&&page===spreads.length-1;
  transition=true;
  stop();
  const epoch=viewEpoch;
@@ -220,13 +225,19 @@ async function startGarden(){
   $('#next').textContent='草字頭的故事 ›';
   $('#next').setAttribute('aria-label','下一頁：草字頭的字源教學');
   scene?.activateGarden();
+  garden.sounds.unlock();
   syncPageJump();
+  if(introduce){
+   const intro=voice.manifest['garden:intro'];
+   if(intro){garden.prompt.textContent=intro.text;void voice.play('garden:intro',()=>{if(mode==='garden')garden.update()});}
+  }
  }finally{
   transition=false;
  }
 }
 async function startLesson(){
  if(transition||mode==='lesson')return;
+ garden.sounds.stop();
  transition=true;stop();const epoch=viewEpoch,fromCover=mode==='cover';
  try{
   if(fromCover){const prepared=await prepareScene();if(prepared)await scene.openCover(reducedMotion())}else await turnPaper(1);
@@ -237,6 +248,14 @@ async function startLesson(){
   $('#actor-cue').hidden=true;$('#scene-fallback').hidden=true;$('#prev').disabled=false;$('#next').hidden=true;
   scene?.activateLesson();lesson.enter();syncPageJump();
  }finally{transition=false}
+}
+async function turnLesson(direction){
+ if(transition||mode!=='lesson')return;
+ const next=lesson.step+direction;
+ if(next<0){await startGarden();return;}
+ if(next>=5)return;
+ transition=true;lesson.pause();
+ try{await turnPaper(direction);if(mode==='lesson')lesson.go(next);}finally{transition=false;}
 }
 document.addEventListener('gardenprogress',()=>{if(mode==='garden')$('#next').hidden=!(garden.state.done&&!garden.state.busy)});
 $('#cover').onclick=async()=>{
@@ -253,7 +272,7 @@ $('#next').onclick=async()=>{
  if(mode==='garden'){if(garden.state.done&&!garden.state.busy)await startLesson();return;}
  await enter(page+1);
  if(guide.complete('next')&&mode==='reader')autoplaySpread();
-};$('.brand').onclick=e=>{e.preventDefault();stop();lesson.leave();$('.theatre').classList.remove('lesson-open');mode='cover';
+};$('.brand').onclick=e=>{e.preventDefault();stop();garden.sounds.stop();lesson.leave();$('.theatre').classList.remove('lesson-open');mode='cover';
  $('#reader').hidden=$('#garden').hidden=$('#garden-tools').hidden=true;
  $('#reader').classList.remove('garden-reading');
  $('.theatre').classList.remove('garden-open');
@@ -372,7 +391,7 @@ function replayActor(role){
  if(role==='en'&&page===8)actionLine=3;
  playSentence(actionLine<0?0:actionLine,actionLine>=0);
 }
-let orig=0,zoom=1,pinch=null;function drawOriginal(){$('#original-image').src=`assets/original/${String(orig+1).padStart(2,'0')}.png`;$('#original-count').textContent=`${orig+1} / 14`;$('#original-prev').disabled=orig===0;$('#original-next').disabled=orig===13;zoom=1;$('#original-image').style.width='100%';$('#original-viewport').scrollTo(0,0)}$('#original').onclick=()=>{pause();orig=mode==='reader'?page+2:0;drawOriginal();$('#original-dialog').showModal();guide.complete('original')};$('#original-prev').onclick=()=>{if(orig>0){orig--;drawOriginal()}};$('#original-next').onclick=()=>{if(orig<13){orig++;drawOriginal()}};function setZoom(z){zoom=Math.max(1,Math.min(4,z));$('#original-image').style.width=`${zoom*100}%`;}$('#zoom-in').onclick=()=>setZoom(zoom+.5);$('#zoom-out').onclick=()=>setZoom(zoom-.5);const vp=$('#original-viewport'),pointers=new Map();vp.onpointerdown=e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});vp.setPointerCapture(e.pointerId);if(pointers.size===2){const a=[...pointers.values()];pinch={distance:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),zoom}}};vp.onpointermove=e=>{const old=pointers.get(e.pointerId);if(!old)return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2&&pinch){const a=[...pointers.values()];setZoom(pinch.zoom*Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)/pinch.distance)}else{vp.scrollLeft-=e.clientX-old.x;vp.scrollTop-=e.clientY-old.y}};vp.onpointerup=vp.onpointercancel=e=>{pointers.delete(e.pointerId);pinch=null};
+let orig=0,zoom=1,pinch=null;function drawOriginal(){$('#original-image').src=`assets/original/${String(orig+1).padStart(2,'0')}.webp`;$('#original-count').textContent=`${orig+1} / 14`;$('#original-prev').disabled=orig===0;$('#original-next').disabled=orig===13;zoom=1;$('#original-image').style.width='100%';$('#original-viewport').scrollTo(0,0)}$('#original').onclick=()=>{pause();orig=mode==='reader'?page+2:0;drawOriginal();$('#original-dialog').showModal();guide.complete('original')};$('#original-prev').onclick=()=>{if(orig>0){orig--;drawOriginal()}};$('#original-next').onclick=()=>{if(orig<13){orig++;drawOriginal()}};function setZoom(z){zoom=Math.max(1,Math.min(4,z));$('#original-image').style.width=`${zoom*100}%`;}$('#zoom-in').onclick=()=>setZoom(zoom+.5);$('#zoom-out').onclick=()=>setZoom(zoom-.5);const vp=$('#original-viewport'),pointers=new Map();vp.onpointerdown=e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});vp.setPointerCapture(e.pointerId);if(pointers.size===2){const a=[...pointers.values()];pinch={distance:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),zoom}}};vp.onpointermove=e=>{const old=pointers.get(e.pointerId);if(!old)return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2&&pinch){const a=[...pointers.values()];setZoom(pinch.zoom*Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)/pinch.distance)}else{vp.scrollLeft-=e.clientX-old.x;vp.scrollTop-=e.clientY-old.y}};vp.onpointerup=vp.onpointercancel=e=>{pointers.delete(e.pointerId);pinch=null};
 $$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());$$('dialog').forEach(d=>{d.addEventListener('close',()=>{voice.stop();playing=false;setActive()});d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})});
 const coverButton=$('#cover');
 coverButton.addEventListener('pointermove',event=>{
@@ -391,10 +410,28 @@ bookStage.addEventListener('pointermove',event=>{
 });
 bookStage.addEventListener('pointerleave',()=>scene?.hoverPage());
 $('#original-dialog').addEventListener('close',()=>guide.complete('close'));
-let startX=0,startY=0;$('#book-stage').onpointerdown=e=>{if(e.target===actorCue)return;startX=e.clientX;startY=e.clientY};$('#book-stage').onpointerup=e=>{if(guide.active||mode!=='reader'||e.target===actorCue||$('dialog[open]'))return;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)enter(page+(dx<0?1:-1));else if(Math.hypot(dx,dy)<12){
- const role=scene?.actorAt(e.clientX,e.clientY);
- if(role){replayActor(role);return;}
- const r=$('#book-stage').getBoundingClientRect();enter(page+((e.clientX-r.left)/r.width<.35?-1:1))}};document.addEventListener('keydown',e=>{if(guide.active||$('dialog[open]')||/BUTTON|INPUT/.test(document.activeElement.tagName))return;if(mode==='reader'&&e.key==='ArrowRight')enter(page+1);if(mode==='reader'&&e.key==='ArrowLeft')enter(page-1);});document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();pageTurnSound.pause()}});
+let startX=0,startY=0,stagePointer=null;
+$('#book-stage').onpointerdown=e=>{if(e.target.closest('button,a,input')||!e.isPrimary)return;stagePointer=e.pointerId;startX=e.clientX;startY=e.clientY;};
+$('#book-stage').onpointercancel=()=>{stagePointer=null};
+$('#book-stage').onpointerup=e=>{
+ if(stagePointer!==e.pointerId)return;stagePointer=null;
+ if(transition||guide.active||!['reader','lesson'].includes(mode)||e.target.closest('button,a,input')||$('dialog[open]'))return;
+ const dx=e.clientX-startX,dy=e.clientY-startY,r=$('#book-stage').getBoundingClientRect();
+ const navigate=direction=>mode==='lesson'?turnLesson(direction):enter(page+direction);
+ if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)navigate(dx<0?1:-1);
+ else if(Math.hypot(dx,dy)<12){
+  if(mode==='reader'){const role=scene?.actorAt(e.clientX,e.clientY);if(role){replayActor(role);return;}}
+  navigate((e.clientX-r.left)/r.width<.35?-1:1);
+ }
+};
+document.addEventListener('keydown',e=>{
+ if(guide.active||$('dialog[open]')||/BUTTON|INPUT/.test(document.activeElement.tagName))return;
+ if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
+ const direction=e.key==='ArrowRight'?1:-1;
+ if(mode==='lesson'){e.preventDefault();turnLesson(direction);}
+ else if(mode==='reader'){e.preventDefault();enter(page+direction);}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();pageTurnSound.pause()}});
 $('#tutorial-yes').onclick=()=>guide.start(true);
 $('#tutorial-no').onclick=()=>guide.end();
 mountMenu($('#settings'),{

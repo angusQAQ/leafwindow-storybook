@@ -216,13 +216,14 @@
     "duration": 1.872
   },
   "s7-3": {
-    "file": "audio/final/207dd4b107afc0719eee.mp3",
+    "file": "audio/final/78edb620f3634e648c3f.mp3",
     "text": "也把看見的畫下來。",
     "role": "n",
     "voice": "zh-HK-HiuMaanNeural",
     "rate": "-10%",
     "pitch": "+0Hz",
-    "duration": 2.184
+    "duration": 2.16,
+    "synthesisText": "也把看見的劃下來。"
   },
   "s8-0": {
     "file": "audio/final/c6759d9255ba5acb402f.mp3",
@@ -279,13 +280,14 @@
     "duration": 2.4
   },
   "example:花": {
-    "file": "audio/final/06ad0b5e7bfafe8379fc.mp3",
+    "file": "audio/final/0249f5a03741477c7013.mp3",
     "text": "花盆裏開出了一朵小花。",
     "role": "n",
     "voice": "zh-HK-HiuMaanNeural",
     "rate": "-10%",
     "pitch": "+0Hz",
-    "duration": 2.544
+    "duration": 2.544,
+    "synthesisText": "花盆裏開出了一躲小花。"
   },
   "example:草": {
     "file": "audio/final/b43279c82c2da3117391.mp3",
@@ -1260,13 +1262,14 @@
     "duration": 0.744
   },
   "w:畫": {
-    "file": "audio/final/1181514a776ab5f0fb82.mp3",
+    "file": "audio/final/965f015433bae1474deb.mp3",
     "text": "畫",
     "role": "n",
     "voice": "zh-HK-HiuMaanNeural",
     "rate": "-10%",
     "pitch": "+0Hz",
-    "duration": 0.624
+    "duration": 0.6,
+    "synthesisText": "劃"
   },
   "w:過": {
     "file": "audio/final/8d0cb12225b1bc25713c.mp3",
@@ -1386,13 +1389,14 @@
     "duration": 0.648
   },
   "w:花朵": {
-    "file": "audio/final/8cc06971e6d6371fa99e.mp3",
+    "file": "audio/final/4b7b6854999a36cf46ad.mp3",
     "text": "花朵",
     "role": "n",
     "voice": "zh-HK-HiuMaanNeural",
     "rate": "-10%",
     "pitch": "+0Hz",
-    "duration": 0.936
+    "duration": 0.936,
+    "synthesisText": "花躲"
   },
   "w:小草": {
     "file": "audio/final/e74393b34f36f8a6a1ff.mp3",
@@ -1530,40 +1534,44 @@
     "duration": 3.912
   },
   "lesson-0": {
-    "file": "audio/final/0ac8adfe6f81ac31fed3.mp3",
+    "file": "audio/final/e062b7d71dfdc170351e.mp3",
     "text": "古人用植物嘅形象造字。艸字嘅甲骨文字形，就好似枝莖柔弱嘅植物。",
     "role": "n",
     "voice": "zh-HK-HiuMaanNeural",
     "rate": "-10%",
     "pitch": "+0Hz",
-    "duration": 7.248
+    "duration": 7.488,
+    "synthesisText": "古人用植物嘅形象造字。草字嘅甲骨文字形，就好似枝莖柔弱嘅植物。"
   },
   "lesson-1": {
-    "file": "audio/final/dcd4db6ac972df83f482.mp3",
+    "file": "audio/final/30be7ce2eec1b80b2a87.mp3",
     "text": "小篆嘅艸字，好似兩株小草。說文解字將佢分析做兩個屮字。後來就寫成我哋見到嘅楷書艸字。",
     "role": "n",
     "voice": "zh-HK-HiuMaanNeural",
     "rate": "-10%",
     "pitch": "+0Hz",
-    "duration": 11.184
+    "duration": 11.688,
+    "synthesisText": "小篆嘅草字，好似兩株小草。說文解字將佢分析做兩個屮字。後來就寫成我哋見到嘅啟書草字。"
   },
   "lesson-2": {
-    "file": "audio/final/9a793348ba4696bc5acb.mp3",
+    "file": "audio/final/076a5f28ff2c72ee043f.mp3",
     "text": "草字由艸同早組成。早喺呢度係聲符，主要提示讀音。後來，人哋經常用草字，表示草本植物。",
     "role": "n",
     "voice": "zh-HK-HiuMaanNeural",
     "rate": "-10%",
     "pitch": "+0Hz",
-    "duration": 11.376
+    "duration": 11.592,
+    "synthesisText": "草字由草同早組成。早喺呢度係聲符，主要提示讀音。後來，人哋經常用草字，表示草本植物。"
   },
   "lesson-3": {
-    "file": "audio/final/e6e1e3e1fcd2d91895b2.mp3",
+    "file": "audio/final/b96e9d823f196f8999f0.mp3",
     "text": "艸字用喺一個字嘅上方，就經常寫成草字頭。變成字頭嘅係艸，唔係將成個草字縮短。",
     "role": "n",
     "voice": "zh-HK-HiuMaanNeural",
     "rate": "-10%",
     "pitch": "+0Hz",
-    "duration": 8.76
+    "duration": 9.312,
+    "synthesisText": "草字用喺一個字嘅上方，就經常寫成草字頭。變成字頭嘅係草，唔係將成個草字縮短。"
   },
   "lesson-4": {
     "file": "audio/final/25a53a71f7f6f7d2a440.mp3",
@@ -1573,5 +1581,15 @@
     "rate": "-10%",
     "pitch": "+0Hz",
     "duration": 14.568
+  },
+  "garden:intro": {
+    "file": "audio/final/416058dde7d276fc5ad0.mp3",
+    "text": "故事結束了！小朋友，讓我們一起動手，種一盆小花吧！",
+    "synthesisText": "故事結束了！小朋友，讓我們一起動手，種一盆小花吧！",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 6.6
   }
 }

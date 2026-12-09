@@ -14,5 +14,62 @@
       "s9-1",
       "w:豆豆"
     ]
+  },
+  "畫": {
+    "jyutping": "waak6",
+    "edgeAlias": "劃",
+    "ssml": {
+      "alphabet": "sapi",
+      "ph": "waak 6"
+    },
+    "clipIds": [
+      "w:畫",
+      "s7-3"
+    ],
+    "status": "audio_regenerated",
+    "source": "user correction"
+  },
+  "朵": {
+    "jyutping": "do2",
+    "edgeAlias": "躲",
+    "ssml": {
+      "alphabet": "sapi",
+      "ph": "do 2"
+    },
+    "clipIds": [
+      "w:花朵",
+      "example:花"
+    ],
+    "status": "audio_regenerated",
+    "source": "user correction"
+  },
+  "艸": {
+    "jyutping": "cou2",
+    "edgeAlias": "草",
+    "ssml": {
+      "alphabet": "sapi",
+      "ph": "cou 2"
+    },
+    "clipIds": [
+      "lesson-0",
+      "lesson-1",
+      "lesson-2",
+      "lesson-3"
+    ],
+    "status": "audio_regenerated",
+    "source": "user correction"
+  },
+  "楷": {
+    "jyutping": "kai2",
+    "edgeAlias": "啟",
+    "ssml": {
+      "alphabet": "sapi",
+      "ph": "kai 2"
+    },
+    "clipIds": [
+      "lesson-1"
+    ],
+    "status": "audio_regenerated",
+    "source": "user correction"
   }
 }

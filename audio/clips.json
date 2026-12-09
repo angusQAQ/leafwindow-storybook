@@ -1084,5 +1084,10 @@
     "voice": "n",
     "kind": "lesson",
     "duration": 9
+  },
+  {
+    "id": "garden:intro",
+    "text": "故事結束了！小朋友，讓我們一起動手，種一盆小花吧！",
+    "voice": "n"
   }
 ]

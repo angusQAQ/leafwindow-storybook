@@ -57,3 +57,13 @@ test('skip cancels an in-flight planting effect and clears the drag and selected
  assert.equal(g.state.done,true);assert.equal(g.state.busy,false);assert.equal(g.state.count,6);
  assert.equal(g.frame(performance.now()+2000),null);
 });
+
+test('only an accepted planting action starts a sound, and skip cancels it',()=>{
+ const {g}=fixture();globalThis.matchMedia=()=>({matches:false});
+ const played=[];let stopped=0;
+ g.sounds={play(key){played.push(key)},stop(){stopped++}};
+ g.act('water');assert.deepEqual(played,[]);
+ g.act('soil');g.act('seed');assert.deepEqual(played,['soil']);
+ globalThis.requestAnimationFrame=callback=>callback();g.leaves={querySelector(){return null}};
+ g.skipPlanting();assert.equal(stopped,1);
+});
