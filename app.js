@@ -1,12 +1,12 @@
-import {GrassLesson} from './lesson.js?v=storybook-20261209-11';
-import {mountReadingGuide} from './reading-guide.js?v=storybook-20261209-11';
-import {spreads,words,tokenize} from './data.js?v=storybook-20261209-11';
-import {PaperScene} from './scene.js?v=storybook-20261209-11';
-import {VoicePlayer} from './audio.js?v=storybook-20261209-11';
-import {Garden} from './garden.js?v=storybook-20261209-11';
-import {mountMenu} from './menu.js?v=storybook-20261209-11';
-import {subscribeVolume} from './sound-settings.js?v=storybook-20261209-11';
-import {BackgroundMusic} from './music.js?v=storybook-20261209-11';
+import {GrassLesson} from './lesson.js?v=storybook-20261209-12';
+import {mountReadingGuide} from './reading-guide.js?v=storybook-20261209-12';
+import {spreads,words,tokenize} from './data.js?v=storybook-20261209-12';
+import {PaperScene} from './scene.js?v=storybook-20261209-12';
+import {VoicePlayer} from './audio.js?v=storybook-20261209-12';
+import {Garden} from './garden.js?v=storybook-20261209-12';
+import {mountMenu} from './menu.js?v=storybook-20261209-12';
+import {subscribeVolume} from './sound-settings.js?v=storybook-20261209-12';
+import {BackgroundMusic} from './music.js?v=storybook-20261209-12';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let page=0,sentence=0,mode='cover',playing=false,demo=false,single=false,time=0,sentenceBase=0,scene,transition=false,viewEpoch=0;let toastTimer;
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3200)}
 const voice=await new VoicePlayer(reason=>{toast(reason==='blocked'?'請點一下播放鍵，開始聆聽。':'這段音訊暫時未能播放，請稍後重試。')}).init();const garden=new Garden(showWord,toast,()=>voice.stop());

@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.js';
-import {printedCard} from './printed-card.js?v=storybook-20261209-11';
+import {printedCard} from './printed-card.js?v=storybook-20261209-12';
 import {smootherstep as ease} from './vendor/paper-motion.js';
 
 /* Paper spec — planting spread (existing storybook palette and camera).

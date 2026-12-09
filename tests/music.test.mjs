@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {BackgroundMusic} from '../music.js';
-import {setVolume,setMusicVolume} from '../sound-settings.js?v=storybook-20261209-11';
+import {setVolume,setMusicVolume} from '../sound-settings.js?v=storybook-20261209-12';
 class FakeAudio extends EventTarget{
  constructor(){super();this.paused=true;this.src='';this.volume=1;}
  async play(){this.paused=false;}

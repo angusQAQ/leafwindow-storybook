@@ -1,4 +1,4 @@
-import {subscribeNarrationVolume as subscribeVolume} from './sound-settings.js?v=storybook-20261209-11';
+import {subscribeNarrationVolume as subscribeVolume} from './sound-settings.js?v=storybook-20261209-12';
 export class VoicePlayer{
  constructor(onMissing){this.audio=new Audio();this.audio.preload='metadata';subscribeVolume(value=>{this.audio.volume=value});this.manifest={};this.onMissing=onMissing;this.token=0;}
  async init(){try{this.manifest=await (await fetch('audio/manifest.json',{cache:'no-store'})).json()}catch{}return this;}

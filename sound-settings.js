@@ -13,7 +13,7 @@ function channel(key,fallback){
   subscribe(listener){listeners.add(listener);listener(volume);return ()=>listeners.delete(listener);}
  };
 }
-const effects=channel('leafwindow-volume',1),narration=channel('leafwindow-narration-volume',1),music=channel('leafwindow-music-volume',.25);
+const effects=channel('leafwindow-volume',1),narration=channel('leafwindow-narration-volume',1),music=channel('leafwindow-music-volume',.55);
 export const getVolume=effects.get,setVolume=effects.set,subscribeVolume=effects.subscribe;
 export const getNarrationVolume=narration.get,setNarrationVolume=narration.set,subscribeNarrationVolume=narration.subscribe;
 export const getMusicVolume=music.get,setMusicVolume=music.set,subscribeMusicVolume=music.subscribe;
