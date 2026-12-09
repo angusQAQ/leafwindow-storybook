@@ -1,0 +1,1577 @@
+{
+  "s1-1": {
+    "file": "audio/final/1931adfc67c26f4eccc1.mp3",
+    "text": "「誰在葉子上開窗？」",
+    "role": "en",
+    "voice": "zh-HK-HiuGaaiNeural",
+    "rate": "-4%",
+    "pitch": "+24Hz",
+    "duration": 2.232
+  },
+  "s5-1": {
+    "file": "audio/final/d1d9aee5096b712cdaa2.mp3",
+    "text": "「再吃下去，葉子會不會都被吃光？」",
+    "role": "en",
+    "voice": "zh-HK-HiuGaaiNeural",
+    "rate": "-4%",
+    "pitch": "+24Hz",
+    "duration": 4.008
+  },
+  "s9-2": {
+    "file": "audio/final/41b727dc59725cbd73f6.mp3",
+    "text": "「這扇窗，剛好看見你！」",
+    "role": "en",
+    "voice": "zh-HK-HiuGaaiNeural",
+    "rate": "-4%",
+    "pitch": "+24Hz",
+    "duration": 2.856
+  },
+  "s2-0": {
+    "file": "audio/final/1408b7997ca249c95a4a.mp3",
+    "text": "「也許是風。」",
+    "role": "dou",
+    "voice": "zh-HK-WanLungNeural",
+    "rate": "-4%",
+    "pitch": "+48Hz",
+    "duration": 1.248
+  },
+  "s6-1": {
+    "file": "audio/final/7a0ae7714fc725948316.mp3",
+    "text": "「這裏還有小芽。」",
+    "role": "dou",
+    "voice": "zh-HK-WanLungNeural",
+    "rate": "-4%",
+    "pitch": "+48Hz",
+    "duration": 1.536
+  },
+  "s0-0": {
+    "file": "audio/final/e2ffac98c480cff04fdd.mp3",
+    "text": "恩恩把一盆小苗放在窗邊。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 2.952
+  },
+  "s0-1": {
+    "file": "audio/final/a25908f483af2347fe15.mp3",
+    "text": "花盆裏，還冒出幾根細細的草。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 3.288
+  },
+  "s1-0": {
+    "file": "audio/final/647ad8f757eea4e6adc8.mp3",
+    "text": "一天早上，葉子上多了幾個小洞。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 3.6
+  },
+  "s1-2": {
+    "file": "audio/final/5d74656212a0d448d4c4.mp3",
+    "text": "恩恩叫來豆豆。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 1.752
+  },
+  "s2-1": {
+    "file": "audio/final/b47b87376e3f088adb6b.mp3",
+    "text": "豆豆看看窗。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 1.704
+  },
+  "s2-2": {
+    "file": "audio/final/14748006550233f7de28.mp3",
+    "text": "可是，窗一直關着。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 2.352
+  },
+  "s3-0": {
+    "file": "audio/final/034f93496f2c0a3ec887.mp3",
+    "text": "他們沿着葉邊找，",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 2.016
+  },
+  "s3-1": {
+    "file": "audio/final/06b61bce24a7e544bdd1.mp3",
+    "text": "又彎腰看葉背。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 1.824
+  },
+  "s3-2": {
+    "file": "audio/final/fbf8c882eef106ca0678.mp3",
+    "text": "小小的綠影子，藏得好深。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 2.952
+  },
+  "s4-0": {
+    "file": "audio/final/76ae4675b8534f8d0b58.mp3",
+    "text": "一條毛毛蟲正慢慢吃葉子。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 2.88
+  },
+  "s4-1": {
+    "file": "audio/final/16e7f0aee68b3dacb1e5.mp3",
+    "text": "牠往前挪一點，",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 1.728
+  },
+  "s4-2": {
+    "file": "audio/final/07599a454a5ffbad4eac.mp3",
+    "text": "「窗」就多開一點。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 1.92
+  },
+  "s5-0": {
+    "file": "audio/final/f38b89573a3c0e7ae7d8.mp3",
+    "text": "恩恩看看小苗，葉子少了一角。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 3.312
+  },
+  "s6-0": {
+    "file": "audio/final/47ee6952e050a4c7878f.mp3",
+    "text": "豆豆指指莖旁：",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 1.824
+  },
+  "s6-2": {
+    "file": "audio/final/3e5e4a6c55c335c590b5.mp3",
+    "text": "恩恩湊近一看。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 1.752
+  },
+  "s6-3": {
+    "file": "audio/final/199fb33acd8742730c16.mp3",
+    "text": "小芽正包着一片新葉。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 2.376
+  },
+  "s7-0": {
+    "file": "audio/final/6db65d82fd45298b0a2b.mp3",
+    "text": "她把花盆移到陽台，",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 2.256
+  },
+  "s7-1": {
+    "file": "audio/final/a09397975994c9eccfa9.mp3",
+    "text": "讓客人住在戶外。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 1.992
+  },
+  "s7-2": {
+    "file": "audio/final/16d0adc2a58455f07973.mp3",
+    "text": "兩人每天來看，",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 1.872
+  },
+  "s7-3": {
+    "file": "audio/final/207dd4b107afc0719eee.mp3",
+    "text": "也把看見的畫下來。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 2.184
+  },
+  "s8-0": {
+    "file": "audio/final/c6759d9255ba5acb402f.mp3",
+    "text": "好幾天過去了。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 1.776
+  },
+  "s8-1": {
+    "file": "audio/final/289f04f82108a65709a6.mp3",
+    "text": "毛毛蟲長大了，",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 1.872
+  },
+  "s8-2": {
+    "file": "audio/final/e927a52211444f0bdda7.mp3",
+    "text": "小芽也展開新葉。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 1.968
+  },
+  "s8-3": {
+    "file": "audio/final/e2ffbb8e5aa39ebd9316.mp3",
+    "text": "恩恩的本子上，多了好幾種綠。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 3.096
+  },
+  "s9-0": {
+    "file": "audio/final/6b85147c143072dc6089.mp3",
+    "text": "恩恩透過葉子上的小洞，",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 2.616
+  },
+  "s9-1": {
+    "file": "audio/final/e73d40cea3b171f6cb52.mp3",
+    "text": "看見豆豆朝她揮手。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 2.4
+  },
+  "example:花": {
+    "file": "audio/final/06ad0b5e7bfafe8379fc.mp3",
+    "text": "花盆裏開出了一朵小花。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 2.544
+  },
+  "example:草": {
+    "file": "audio/final/b43279c82c2da3117391.mp3",
+    "text": "花盆裏冒出了幾根小草。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 2.736
+  },
+  "example:葉": {
+    "file": "audio/final/a7e5288fda1df0bbb89f.mp3",
+    "text": "毛毛蟲在葉子上慢慢爬。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 2.712
+  },
+  "example:苗": {
+    "file": "audio/final/3dc02c75a838a8c4d332.mp3",
+    "text": "恩恩把小苗放在窗邊。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 2.664
+  },
+  "example:芽": {
+    "file": "audio/final/71c925a37b79916c2202.mp3",
+    "text": "莖旁的小芽慢慢長大了。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 2.808
+  },
+  "example:藏": {
+    "file": "audio/final/4c3013a364bfa6ecf2b2.mp3",
+    "text": "毛毛蟲藏在葉子背後。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 2.472
+  },
+  "w:恩恩": {
+    "file": "audio/final/985a1a56761f7664d710.mp3",
+    "text": "恩恩",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.888
+  },
+  "w:把": {
+    "file": "audio/final/6cd0b76fb190bc342e93.mp3",
+    "text": "把",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.624
+  },
+  "w:一": {
+    "file": "audio/final/2aa1f729352cb5f085bf.mp3",
+    "text": "一",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.528
+  },
+  "w:盆": {
+    "file": "audio/final/3887a378bab8f665c3bd.mp3",
+    "text": "盆",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.696
+  },
+  "w:小苗": {
+    "file": "audio/final/1ebba11f01942f0e4586.mp3",
+    "text": "小苗",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.912
+  },
+  "w:放": {
+    "file": "audio/final/01683f0d4fe1420dcda3.mp3",
+    "text": "放",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.768
+  },
+  "w:在": {
+    "file": "audio/final/9bb2c8f3fa6ec25f6c17.mp3",
+    "text": "在",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:窗邊": {
+    "file": "audio/final/a0133ad90835be53daa8.mp3",
+    "text": "窗邊",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 1.008
+  },
+  "w:花盆": {
+    "file": "audio/final/adea1ff21df49f71d3c1.mp3",
+    "text": "花盆",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 1.008
+  },
+  "w:裏": {
+    "file": "audio/final/506f7134d6eb76b7df72.mp3",
+    "text": "裏",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.624
+  },
+  "w:還": {
+    "file": "audio/final/4eea8021259bb0fddaa2.mp3",
+    "text": "還",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.744
+  },
+  "w:冒": {
+    "file": "audio/final/5f470ebed9e0fbe7a796.mp3",
+    "text": "冒",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:出": {
+    "file": "audio/final/3ab5d9444b347ba1f929.mp3",
+    "text": "出",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.528
+  },
+  "w:幾": {
+    "file": "audio/final/9a0c7fcbd703f3c63013.mp3",
+    "text": "幾",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.624
+  },
+  "w:根": {
+    "file": "audio/final/ad57ca923d2b00bd7899.mp3",
+    "text": "根",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.672
+  },
+  "w:細": {
+    "file": "audio/final/36a8c6afc3d43979fad1.mp3",
+    "text": "細",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.672
+  },
+  "w:的": {
+    "file": "audio/final/caa8608ae9b16aa8bf15.mp3",
+    "text": "的",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.48
+  },
+  "w:草": {
+    "file": "audio/final/c539445c820523b8743a.mp3",
+    "text": "草",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.648
+  },
+  "w:天": {
+    "file": "audio/final/14b53c8e4743eff86e15.mp3",
+    "text": "天",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.696
+  },
+  "w:早": {
+    "file": "audio/final/8a8e5523af85d0f06a08.mp3",
+    "text": "早",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.624
+  },
+  "w:上": {
+    "file": "audio/final/3e0a068bb88b689a5755.mp3",
+    "text": "上",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.792
+  },
+  "w:葉子": {
+    "file": "audio/final/d61911d5886325d3ad3a.mp3",
+    "text": "葉子",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.864
+  },
+  "w:多": {
+    "file": "audio/final/3a20ae88cdfbee02c050.mp3",
+    "text": "多",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.576
+  },
+  "w:了": {
+    "file": "audio/final/4d10b0a6082d97fc5a44.mp3",
+    "text": "了",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.624
+  },
+  "w:個": {
+    "file": "audio/final/d767701225190c798105.mp3",
+    "text": "個",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.576
+  },
+  "w:小": {
+    "file": "audio/final/1d8c15843e9e91ad2098.mp3",
+    "text": "小",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.696
+  },
+  "w:洞": {
+    "file": "audio/final/5aaccc934d9ecd2c369f.mp3",
+    "text": "洞",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.672
+  },
+  "w:誰": {
+    "file": "audio/final/99bb2f1a15d4c742c16d.mp3",
+    "text": "誰",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.672
+  },
+  "w:開": {
+    "file": "audio/final/05fbf19332a0cc42bd9b.mp3",
+    "text": "開",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:窗": {
+    "file": "audio/final/11b01eae1a28d4f9bb40.mp3",
+    "text": "窗",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.744
+  },
+  "w:叫": {
+    "file": "audio/final/6c25e3b10282f17ad2c3.mp3",
+    "text": "叫",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:來": {
+    "file": "audio/final/faa622f22b6b702552e9.mp3",
+    "text": "來",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:豆豆": {
+    "file": "audio/final/fd776559e7a97c1cca90.mp3",
+    "text": "豆豆",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.888
+  },
+  "w:也": {
+    "file": "audio/final/d1390636047994e5b8a4.mp3",
+    "text": "也",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.624
+  },
+  "w:許": {
+    "file": "audio/final/d22fe344eb0729697528.mp3",
+    "text": "許",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.624
+  },
+  "w:是": {
+    "file": "audio/final/07a6328d2ca1d99b8608.mp3",
+    "text": "是",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.648
+  },
+  "w:風": {
+    "file": "audio/final/dc5a0077dfffa7e74b99.mp3",
+    "text": "風",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.672
+  },
+  "w:看": {
+    "file": "audio/final/e309d08522abb681231f.mp3",
+    "text": "看",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.768
+  },
+  "w:可": {
+    "file": "audio/final/e98b00c51cc2b7419ff3.mp3",
+    "text": "可",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.624
+  },
+  "w:直": {
+    "file": "audio/final/44dad82943074efffa5b.mp3",
+    "text": "直",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.528
+  },
+  "w:關": {
+    "file": "audio/final/2ab1e8b47ddc7a1de8b0.mp3",
+    "text": "關",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.744
+  },
+  "w:着": {
+    "file": "audio/final/bf1db412ef96c8d47947.mp3",
+    "text": "着",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:他": {
+    "file": "audio/final/b3e52c18837b81c2e73a.mp3",
+    "text": "他",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.576
+  },
+  "w:們": {
+    "file": "audio/final/5283c5cfe54a6bf1e27b.mp3",
+    "text": "們",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.696
+  },
+  "w:沿": {
+    "file": "audio/final/9d92c71709f55aca33fe.mp3",
+    "text": "沿",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.696
+  },
+  "w:葉": {
+    "file": "audio/final/2c089174bad4898fbe97.mp3",
+    "text": "葉",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.528
+  },
+  "w:邊": {
+    "file": "audio/final/8e0ba1e9ee0fd2b966e4.mp3",
+    "text": "邊",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.672
+  },
+  "w:找": {
+    "file": "audio/final/54f5cf326fe2a724bb1a.mp3",
+    "text": "找",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.648
+  },
+  "w:又": {
+    "file": "audio/final/fc48d3718b6c9af868c1.mp3",
+    "text": "又",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.624
+  },
+  "w:彎": {
+    "file": "audio/final/3885428c9a606c029cdc.mp3",
+    "text": "彎",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.768
+  },
+  "w:腰": {
+    "file": "audio/final/b557bcee7c8ff427ff32.mp3",
+    "text": "腰",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.576
+  },
+  "w:葉背": {
+    "file": "audio/final/6897ecf174e42257fca1.mp3",
+    "text": "葉背",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.84
+  },
+  "w:綠": {
+    "file": "audio/final/72bf717619e6b64d465b.mp3",
+    "text": "綠",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.552
+  },
+  "w:影": {
+    "file": "audio/final/65d7547ffdd882449117.mp3",
+    "text": "影",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.768
+  },
+  "w:子": {
+    "file": "audio/final/f169f4e0551acc5f1a09.mp3",
+    "text": "子",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.624
+  },
+  "w:藏": {
+    "file": "audio/final/f66cc2f6e1f1208bb9a2.mp3",
+    "text": "藏",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.768
+  },
+  "w:得": {
+    "file": "audio/final/08f29f4126342b073b76.mp3",
+    "text": "得",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.48
+  },
+  "w:好": {
+    "file": "audio/final/9481db9a574770d8d073.mp3",
+    "text": "好",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.624
+  },
+  "w:深": {
+    "file": "audio/final/e059a63f22cd51934a89.mp3",
+    "text": "深",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.744
+  },
+  "w:條": {
+    "file": "audio/final/4b97d31ada3f759feb21.mp3",
+    "text": "條",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.624
+  },
+  "w:毛毛蟲": {
+    "file": "audio/final/056998bf497c121f43c6.mp3",
+    "text": "毛毛蟲",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 1.2
+  },
+  "w:正": {
+    "file": "audio/final/8ce452f6f66642387aaf.mp3",
+    "text": "正",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.72
+  },
+  "w:慢": {
+    "file": "audio/final/53596159b447223fbcc9.mp3",
+    "text": "慢",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.744
+  },
+  "w:吃": {
+    "file": "audio/final/859322ee5b523bcbb023.mp3",
+    "text": "吃",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:牠": {
+    "file": "audio/final/086f220785656da9e0e1.mp3",
+    "text": "牠",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.576
+  },
+  "w:往": {
+    "file": "audio/final/8c55dbf54999b21e6d42.mp3",
+    "text": "往",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.744
+  },
+  "w:前": {
+    "file": "audio/final/5d2ab516c9d7a857545e.mp3",
+    "text": "前",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.744
+  },
+  "w:挪": {
+    "file": "audio/final/c480f96c5f62a2b95e47.mp3",
+    "text": "挪",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:點": {
+    "file": "audio/final/68162d57eea16493cbdc.mp3",
+    "text": "點",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.744
+  },
+  "w:就": {
+    "file": "audio/final/f03179c7a5f798a54dd4.mp3",
+    "text": "就",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:少": {
+    "file": "audio/final/efda409020b0d279b781.mp3",
+    "text": "少",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.696
+  },
+  "w:角": {
+    "file": "audio/final/3266f3d63ea417959482.mp3",
+    "text": "角",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.576
+  },
+  "w:再": {
+    "file": "audio/final/1e9d92c7988bcc2a7317.mp3",
+    "text": "再",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:下": {
+    "file": "audio/final/a8abefea698782d540ca.mp3",
+    "text": "下",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.624
+  },
+  "w:去": {
+    "file": "audio/final/3fbb67fc132627d5936c.mp3",
+    "text": "去",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:會": {
+    "file": "audio/final/fd18f2fec54f6d7abc96.mp3",
+    "text": "會",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.576
+  },
+  "w:不": {
+    "file": "audio/final/c82f9820da04888187c8.mp3",
+    "text": "不",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.48
+  },
+  "w:都": {
+    "file": "audio/final/011c507b5cbeefd1cc94.mp3",
+    "text": "都",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:被": {
+    "file": "audio/final/9e3033d3a1272e36dc87.mp3",
+    "text": "被",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.576
+  },
+  "w:光": {
+    "file": "audio/final/5288ee34240db8370750.mp3",
+    "text": "光",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.72
+  },
+  "w:指": {
+    "file": "audio/final/96bf70e91d321f9921f8.mp3",
+    "text": "指",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.624
+  },
+  "w:莖旁": {
+    "file": "audio/final/e80f257b773163e0d25f.mp3",
+    "text": "莖旁",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.96
+  },
+  "w:這": {
+    "file": "audio/final/dc08948669b588dce31a.mp3",
+    "text": "這",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.624
+  },
+  "w:有": {
+    "file": "audio/final/4ec906a0bef44709cfad.mp3",
+    "text": "有",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.624
+  },
+  "w:小芽": {
+    "file": "audio/final/c970ec7aef3aa8a80738.mp3",
+    "text": "小芽",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.888
+  },
+  "w:湊": {
+    "file": "audio/final/edf3e0394c9c5ecfcd3a.mp3",
+    "text": "湊",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.648
+  },
+  "w:近": {
+    "file": "audio/final/3ce2d9026a4e9809ff2b.mp3",
+    "text": "近",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.696
+  },
+  "w:包": {
+    "file": "audio/final/30de594fd15b4f8ca16d.mp3",
+    "text": "包",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:片": {
+    "file": "audio/final/f256b48fa652b897dda0.mp3",
+    "text": "片",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.72
+  },
+  "w:新葉": {
+    "file": "audio/final/b07830c73f17a82823d8.mp3",
+    "text": "新葉",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.84
+  },
+  "w:她": {
+    "file": "audio/final/40197baf1dd735718642.mp3",
+    "text": "她",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.576
+  },
+  "w:移": {
+    "file": "audio/final/1b50ba6e3d892fe1c6a1.mp3",
+    "text": "移",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.576
+  },
+  "w:到": {
+    "file": "audio/final/f4b9e053dab9f0560fc8.mp3",
+    "text": "到",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:陽台": {
+    "file": "audio/final/b6363c7c5035f49cfb8c.mp3",
+    "text": "陽台",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.936
+  },
+  "w:讓": {
+    "file": "audio/final/4353d5efa79f0fe8f1d7.mp3",
+    "text": "讓",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.744
+  },
+  "w:客": {
+    "file": "audio/final/808c81c4b9db9cf9fbb2.mp3",
+    "text": "客",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:人": {
+    "file": "audio/final/6a6bb2738a9c7d701398.mp3",
+    "text": "人",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.696
+  },
+  "w:住": {
+    "file": "audio/final/bf76b83917f0b463becb.mp3",
+    "text": "住",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:戶": {
+    "file": "audio/final/b348c3e25a6469682547.mp3",
+    "text": "戶",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.528
+  },
+  "w:外": {
+    "file": "audio/final/33ea78d8271cb07e7e40.mp3",
+    "text": "外",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:兩": {
+    "file": "audio/final/aa01724241f3e0373136.mp3",
+    "text": "兩",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.792
+  },
+  "w:每": {
+    "file": "audio/final/a3761ce66fa62c5ddf14.mp3",
+    "text": "每",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:見": {
+    "file": "audio/final/54b03fca49fe7bdf2967.mp3",
+    "text": "見",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.744
+  },
+  "w:畫": {
+    "file": "audio/final/1181514a776ab5f0fb82.mp3",
+    "text": "畫",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.624
+  },
+  "w:過": {
+    "file": "audio/final/8d0cb12225b1bc25713c.mp3",
+    "text": "過",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.576
+  },
+  "w:長大": {
+    "file": "audio/final/625138afc29964e00e40.mp3",
+    "text": "長大",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.936
+  },
+  "w:展": {
+    "file": "audio/final/cbbd502941d50658844d.mp3",
+    "text": "展",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.696
+  },
+  "w:本": {
+    "file": "audio/final/913653072d38029dc6d9.mp3",
+    "text": "本",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.696
+  },
+  "w:種": {
+    "file": "audio/final/29d0de61ee525b18de2c.mp3",
+    "text": "種",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.672
+  },
+  "w:透": {
+    "file": "audio/final/b966e45c60578e2ef8e3.mp3",
+    "text": "透",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:朝": {
+    "file": "audio/final/92ffd8481307b7c77717.mp3",
+    "text": "朝",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.648
+  },
+  "w:揮": {
+    "file": "audio/final/a11295f86b2b16b677c4.mp3",
+    "text": "揮",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.648
+  },
+  "w:手": {
+    "file": "audio/final/50d93dce13391e624fe6.mp3",
+    "text": "手",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.672
+  },
+  "w:扇": {
+    "file": "audio/final/7b2fffe7a9a4152d006d.mp3",
+    "text": "扇",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.792
+  },
+  "w:剛": {
+    "file": "audio/final/7e6505801e51ea66ad81.mp3",
+    "text": "剛",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.696
+  },
+  "w:你": {
+    "file": "audio/final/fd64d2fb9fbe272da86b.mp3",
+    "text": "你",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:花": {
+    "file": "audio/final/edcb496b9d1142204714.mp3",
+    "text": "花",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.648
+  },
+  "w:花朵": {
+    "file": "audio/final/8cc06971e6d6371fa99e.mp3",
+    "text": "花朵",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.936
+  },
+  "w:小草": {
+    "file": "audio/final/e74393b34f36f8a6a1ff.mp3",
+    "text": "小草",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.96
+  },
+  "w:草地": {
+    "file": "audio/final/7b6d5c2644af35f9e7ec.mp3",
+    "text": "草地",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.888
+  },
+  "w:樹葉": {
+    "file": "audio/final/2b2fb5b4bf902923ffed.mp3",
+    "text": "樹葉",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.84
+  },
+  "w:苗": {
+    "file": "audio/final/85ad12b90c989342e342.mp3",
+    "text": "苗",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:幼苗": {
+    "file": "audio/final/28a7cf1eee15770bc72d.mp3",
+    "text": "幼苗",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.864
+  },
+  "w:芽": {
+    "file": "audio/final/39e096f53b50e80860e2.mp3",
+    "text": "芽",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.6
+  },
+  "w:發芽": {
+    "file": "audio/final/bee9b54319bd9e153df2.mp3",
+    "text": "發芽",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.96
+  },
+  "w:躲藏": {
+    "file": "audio/final/d64a3a024056bbb9be48.mp3",
+    "text": "躲藏",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.984
+  },
+  "w:藏好": {
+    "file": "audio/final/b397c1fd36e8e272cd0f.mp3",
+    "text": "藏好",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 0.984
+  },
+  "tutorial:guide-cover": {
+    "file": "audio/final/07f8198aa25e696dec93.mp3",
+    "text": "請點一下封面，翻開故事書。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 3.168
+  },
+  "tutorial:guide-word": {
+    "file": "audio/final/9cef07efde40cd764dbd.mp3",
+    "text": "請點亮起的詞語，試聽它的粵語讀音。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 3.864
+  },
+  "tutorial:guide-sentence": {
+    "file": "audio/final/25d8ad0f5a37572e8fd5.mp3",
+    "text": "請點句子旁的播放鍵，看看這一句的故事動作。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 4.56
+  },
+  "tutorial:guide-original": {
+    "file": "audio/final/f8a98eb4f1330c6b90ec.mp3",
+    "text": "請點「原文」，看看原書的圖畫和文字。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 3.984
+  },
+  "tutorial:guide-close": {
+    "file": "audio/final/01a64af28db8c4b98ed5.mp3",
+    "text": "看完原書後，請點「關閉」。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 2.952
+  },
+  "tutorial:guide-next": {
+    "file": "audio/final/e155120b4cf45cc54a49.mp3",
+    "text": "請點「下一頁」，把故事書翻到下一頁。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 3.912
+  },
+  "lesson-0": {
+    "file": "audio/final/0ac8adfe6f81ac31fed3.mp3",
+    "text": "古人用植物嘅形象造字。艸字嘅甲骨文字形，就好似枝莖柔弱嘅植物。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 7.248
+  },
+  "lesson-1": {
+    "file": "audio/final/dcd4db6ac972df83f482.mp3",
+    "text": "小篆嘅艸字，好似兩株小草。說文解字將佢分析做兩個屮字。後來就寫成我哋見到嘅楷書艸字。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 11.184
+  },
+  "lesson-2": {
+    "file": "audio/final/9a793348ba4696bc5acb.mp3",
+    "text": "草字由艸同早組成。早喺呢度係聲符，主要提示讀音。後來，人哋經常用草字，表示草本植物。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 11.376
+  },
+  "lesson-3": {
+    "file": "audio/final/e6e1e3e1fcd2d91895b2.mp3",
+    "text": "艸字用喺一個字嘅上方，就經常寫成草字頭。變成字頭嘅係艸，唔係將成個草字縮短。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 8.76
+  },
+  "lesson-4": {
+    "file": "audio/final/25a53a71f7f6f7d2a440.mp3",
+    "text": "花、草、葉、苗、芽，同埋藏，都有草字頭。草字頭係認字嘅線索。不過，唔係每個字而家嘅意思，都直接同植物有關。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 14.568
+  }
+}

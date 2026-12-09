@@ -1,0 +1,421 @@
+[
+  {
+    "opening": {
+      "page": 0,
+      "sentence": 0,
+      "time": 0,
+      "playing": false,
+      "mode": "reader",
+      "gardenStep": 0,
+      "leafOrder": [
+        "藏",
+        "草",
+        "苗",
+        "芽",
+        "葉",
+        "花"
+      ],
+      "leafCount": 0
+    },
+    "meshes": 80
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "overflow": false
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "overflow": false
+  },
+  {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "overflow": false
+  },
+  {
+    "whole_figure_pose_checks": [
+      {
+        "page": 0,
+        "time": 0,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 0,
+        "time": 4,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 0,
+        "time": 8,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 1,
+        "time": 0,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 1,
+        "time": 4,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 1,
+        "time": 8,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 2,
+        "time": 0,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 2,
+        "time": 4,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 2,
+        "time": 8,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 3,
+        "time": 0,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 3,
+        "time": 4,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 3,
+        "time": 8,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 4,
+        "time": 0,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 4,
+        "time": 4,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 4,
+        "time": 8,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 5,
+        "time": 0,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 5,
+        "time": 4,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 5,
+        "time": 8,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 6,
+        "time": 0,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 6,
+        "time": 4,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 6,
+        "time": 8,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 7,
+        "time": 0,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 7,
+        "time": 4,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 7,
+        "time": 8,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 8,
+        "time": 0,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 8,
+        "time": 4,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 8,
+        "time": 8,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 9,
+        "time": 0,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 9,
+        "time": 4,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      },
+      {
+        "page": 9,
+        "time": 8,
+        "invalid": 0,
+        "stretched": 0,
+        "printedParts": 24,
+        "visibleFigures": [
+          1,
+          1
+        ],
+        "wholePerson": true
+      }
+    ]
+  },
+  {
+    "all_spreads": true,
+    "garden_complete_and_replay": true,
+    "word_pause": true,
+    "original_zoom": true,
+    "errors": []
+  }
+]

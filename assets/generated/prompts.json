@@ -1,0 +1,43 @@
+[
+  {
+    "name": "characters",
+    "prompt": "Create a production character print sheet for a real 3D articulated pop-up storybook. Image 1 gives the approved warm watercolour and coloured pencil picture-book style, thin matte paper. Image 2 is the EXACT character identity and anatomical layout reference. Redraw image 2 into richer painted paper print, retaining EXACT same four figures, poses, positions, scale, clothes, hair and front views in a 1536x1024 landscape sheet. Girl black twin braids, peach shirt, sage overalls, pink shoes; boy black curly hair, blue sweater, brown shorts, yellow shoes. All bodies fully visible in same layout as image 2: front girl left, three-quarter girl second, front boy third, three-quarter boy right. Keep precise head/shoulder/hip/knee/feet positions so this sheet can be cut into separate head torso upper arm forearm leg pieces on 3D hinged cardstock. This is newly generated production illustration, preserve character identity. White flat background, no floor line, no cast shadows, no text, no frame, no other objects. Crisp pencil contour and a thin brown paper edge, no white sticker halo. Nothing sculpted, moulded, foam or felt.",
+    "refs": [
+      "/Users/anguschen/Documents/Codex/2026-12-08/https-github-com-chy0282-immersive-storybook/outputs/leaf-window-illustrated-ui-concept-v1.png",
+      "/Users/anguschen/Documents/Codex/2026-12-08/https-github-com-chy0282-immersive-storybook/outputs/leaf-window-storybook/assets/art/02.jpeg"
+    ],
+    "transparent": false
+  },
+  {
+    "name": "book-ui",
+    "prompt": "Production asset sheet for the approved watercolour picture-book popup website in image 1. Flat frontal scan, NO perspective. Exactly 2 columns x 2 rows, equal rectangular cells touching, no margins or labels. Top-left: sage green fabric-paper hardcover print with an elegant fine botanical leaf border around all four sides, large empty pale sage center, no lettering. Top-right: seamless warm ivory watercolour paper texture, extremely subtle fibres, no objects. Bottom-left: horizontal stacked warm ivory thin book-page edges with gentle ochre pencil lines, full rectangular cell. Bottom-right: cream watercolour UI background with green leafy branches restricted to outer corners, large clean blank cream center. Palette cream #FFFAF0 sage #85A36E terracotta #D49A69 ink #443C32. Must match reference's handmade printed paper and coloured-pencil botanical art, not generic vector. Rectangular textures fill every cell entirely, no transparency, no text, no book photographed as object, no glyphs. These four prints will be mapped onto true 3D book panels and website surfaces.",
+    "refs": [
+      "/Users/anguschen/Documents/Codex/2026-12-08/https-github-com-chy0282-immersive-storybook/outputs/leaf-window-illustrated-ui-concept-v1.png"
+    ],
+    "transparent": false
+  },
+  {
+    "name": "environment",
+    "prompt": "Production flat asset sheet for a 3D pop-up book based on image 1, warm watercolour and coloured-pencil painted thin cardstock. Exactly 3 columns x 2 rows with equal cells and generous transparent gaps. Each object contained within own cell, front view, no perspective, no cast shadow, no labels or text. Reading order: 1 closed wooden window frame with transparent pane openings and cream wood mullions; 2 long warm oak windowsill shelf face with fine woodgrain, rectangular horizontal; 3 pale sage balcony railing with separate visible upright balusters and long rail, transparent gaps; 4 warm oak table with long top, two legs and crossbar, front orthographic; 5 open blank cream observation notebook with a sage green cover, lightly outlined leaf drawings and no text; 6 a peach wooden colouring pencil horizontal. Each is an isolated production paper print, crisp die-cut silhouette thin dark brown contour and pale highlight lit upper left, no thick white rim. These will be independently mounted with thickness, folded planes and hinges in real Three.js, do not combine into a scene. Match approved source's elegant understated botanical art, no foam, felt, plastic, gloss or sculpted shapes.",
+    "refs": [
+      "/Users/anguschen/Documents/Codex/2026-12-08/https-github-com-chy0282-immersive-storybook/outputs/leaf-window-illustrated-ui-concept-v1.png"
+    ],
+    "transparent": true
+  },
+  {
+    "name": "plant",
+    "prompt": "Production flat botanical parts sheet for the 3D pop-up picture book of image 1. Exactly 3 columns by 2 rows, equal cells, each item completely isolated on genuine transparency with wide gaps, frontal orthographic, no perspective or external cast shadows. Reading order: top-left one broad fresh green oval leaf with stem extending toward bottom-right, coloured pencil veins, watercolour variegation; top-middle terracotta flowerpot flat side panel, trapezoid with slightly wider top and a separate-looking lip painted at top, fine clay paper grain; top-right one small pale green unopened leaf bud with short stem; bottom-left a friendly small green caterpillar seen sideways facing right, six chunky articulated paper segments, warm smile and tiny feet; bottom-middle one simple warm cream and peach garden flower with yellow-brown center, no stem; bottom-right fertile dark brown soil patch with countable small granules. Thin matte die-cut cardstock, exact reference watercolour/collage style, dark pencil outline and subtle pale edge only at lit side. No white sticker halo, no text, no additional background or pots or leaves. These six prints are for independently extruded 3D paper meshes, not a flat final scene.",
+    "refs": [
+      "/Users/anguschen/Documents/Codex/2026-12-08/https-github-com-chy0282-immersive-storybook/outputs/leaf-window-illustrated-ui-concept-v1.png"
+    ],
+    "transparent": true
+  },
+  {
+    "name": "tools",
+    "prompt": "Production flat garden-tool asset sheet for the planting page in this warm watercolour picture-book style. Exactly 3 columns x 2 rows equal cells with generous transparent gaps. Reading order: 1 empty terracotta flowerpot; 2 small folded kraft paper bag of soil with visible soil at opening; 3 one large bean-shaped beige seed; 4 sage green paper fertilizer packet with small plain botanical emblem and NO words; 5 pale blue-green watering can with handle and spout, side view; 6 warm yellow smiling sun with chunky paper rays. Every object isolated on genuine transparency, orthographic frontal, no cast shadow, thin die-cut cardstock with fine pencil line and watercolor grain, soft cream cut edge only on lit side. Exact gentle visual language of reference, not emoji, plastic, felt or sculpture. No text, no grid lines, no scenery. All parts will be interactive independent paper pieces.",
+    "refs": [
+      "/Users/anguschen/Documents/Codex/2026-12-08/https-github-com-chy0282-immersive-storybook/outputs/leaf-window-illustrated-ui-concept-v1.png"
+    ],
+    "transparent": true
+  }
+]

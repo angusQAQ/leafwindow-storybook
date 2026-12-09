@@ -1,0 +1,18 @@
+{
+  "豆豆": {
+    "jyutping": "dau4 dau2",
+    "ssml": {
+      "alphabet": "sapi",
+      "ph": "dau 4 dau 2"
+    },
+    "source": "user correction",
+    "status": "pending_audio_regeneration",
+    "clipIds": [
+      "s1-2",
+      "s2-1",
+      "s6-0",
+      "s9-1",
+      "w:豆豆"
+    ]
+  }
+}

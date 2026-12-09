@@ -1,0 +1,29 @@
+{
+  "s1-1": {
+    "file": "audio/voice-check/1931adfc67c26f4eccc1.mp3",
+    "text": "「誰在葉子上開窗？」",
+    "role": "en",
+    "voice": "zh-HK-HiuGaaiNeural",
+    "rate": "-4%",
+    "pitch": "+24Hz",
+    "duration": 3.096
+  },
+  "s0-0": {
+    "file": "audio/voice-check/e2ffac98c480cff04fdd.mp3",
+    "text": "恩恩把一盆小苗放在窗邊。",
+    "role": "n",
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz",
+    "duration": 3.816
+  },
+  "s2-0": {
+    "file": "audio/voice-check/1408b7997ca249c95a4a.mp3",
+    "text": "「也許是風。」",
+    "role": "dou",
+    "voice": "zh-HK-WanLungNeural",
+    "rate": "-4%",
+    "pitch": "+48Hz",
+    "duration": 2.448
+  }
+}

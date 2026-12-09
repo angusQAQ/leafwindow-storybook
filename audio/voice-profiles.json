@@ -1,0 +1,17 @@
+{
+  "n": {
+    "voice": "zh-HK-HiuMaanNeural",
+    "rate": "-10%",
+    "pitch": "+0Hz"
+  },
+  "en": {
+    "voice": "zh-HK-HiuGaaiNeural",
+    "rate": "-4%",
+    "pitch": "+24Hz"
+  },
+  "dou": {
+    "voice": "zh-HK-WanLungNeural",
+    "rate": "-4%",
+    "pitch": "+48Hz"
+  }
+}
