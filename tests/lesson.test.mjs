@@ -39,3 +39,13 @@ test('a completed lesson turn restores upright content and reopens its hinges',a
  assert.equal(scene.turnLeaf,null);
  assert.ok(removed&&geometryDisposed&&materialDisposed);
 });
+
+test('lesson glyphs start upright even at narration time zero',async()=>{
+ const {LessonPaper}=await import('../lesson-paper.js');
+ const paper=Object.create(LessonPaper.prototype);
+ const mesh=()=>({rotation:{x:-1.35,y:0},position:{y:0}});
+ Object.assign(paper,{groups:Array.from({length:5},()=>({rotation:{x:0}})),seal:mesh(),kaishu:mesh(),oldRadical:mesh(),newRadical:mesh(),cards:Array.from({length:6},mesh)});
+ paper.update(1,0,1,false);assert.equal(paper.kaishu.rotation.x,0);
+ paper.update(3,0,1,false);assert.equal(paper.newRadical.rotation.x,0);assert.equal(paper.oldRadical.rotation.x,0);
+ paper.update(4,0,1,false);assert.ok(paper.cards.every(c=>c.rotation.x===0));
+});

@@ -1,11 +1,11 @@
-import {LessonPaper} from './lesson-paper.js?v=storybook-20261211-1';
-import {GardenPaper} from './garden-paper.js?v=storybook-20261211-1';
-import {storyShots} from './story-shots.js?v=storybook-20261211-1';
-import {spreads} from './data.js?v=storybook-20261211-1';
+import {LessonPaper} from './lesson-paper.js?v=storybook-20261211-2';
+import {GardenPaper} from './garden-paper.js?v=storybook-20261211-2';
+import {storyShots} from './story-shots.js?v=storybook-20261211-2';
+import {spreads} from './data.js?v=storybook-20261211-2';
 import * as T from './vendor/three.module.js';
-import {cropPrint,loadGenerated,ensureSpreadAssets,loadImage,mapPrint,inkSample,printTexture} from './generated-assets.js?v=storybook-20261211-1';
-import {WholeActor} from './whole-actor.js?v=storybook-20261211-1';
-import {printedCard} from './printed-card.js?v=storybook-20261211-1';
+import {cropPrint,loadGenerated,ensureSpreadAssets,loadImage,mapPrint,inkSample,printTexture} from './generated-assets.js?v=storybook-20261211-2';
+import {WholeActor} from './whole-actor.js?v=storybook-20261211-2';
+import {printedCard} from './printed-card.js?v=storybook-20261211-2';
 import {Spring,smootherstep as ease} from './vendor/paper-motion.js';
 const paper='#fffaf0';
 const leafRib=new T.Vector3(-1,.68,0).normalize();
@@ -362,9 +362,9 @@ export class PaperScene{
  renderLesson(step,time,dt){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   this.setCoverPose();this.gardenCamera=true;
-  this.lessonPaper.update(step,time,reduced?1:this.fold.step(dt),reduced);
-  const portrait=this.host.clientWidth<this.host.clientHeight;
-  this.lessonPaper.scale.setScalar(portrait?.65:1);
+  this.lessonPaper.update(step,time,reduced||this.fold.target!==0?1:this.fold.step(dt),reduced);
+  const portrait=this.host.clientWidth<600||this.host.clientWidth<this.host.clientHeight;
+  this.lessonPaper.scale.setScalar(portrait?.82:1);
   this.camera.position.set(0,portrait?9.5:8.2,portrait?15.1:13.1);
   this.camera.zoom=portrait?1.0:1.08;this.camera.lookAt(0,1.2,0);this.camera.updateProjectionMatrix();
   this.animateTurn();this.renderer.render(this.scene,this.camera);

@@ -1,6 +1,6 @@
 import * as T from './vendor/three.module.js';
-import {printedCard} from './printed-card.js?v=storybook-20261211-1';
-import {lessonWords} from './lesson-data.js?v=storybook-20261211-1';
+import {printedCard} from './printed-card.js?v=storybook-20261211-2';
+import {lessonWords} from './lesson-data.js?v=storybook-20261211-2';
 const clamp=x=>Math.max(0,Math.min(1,x));
 const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
 /* PAPER SPEC: one last spread, cream #fffaf0 paper; green #526e45 ink,
@@ -59,9 +59,8 @@ export class LessonPaper extends T.Group{
   this.oldRadical=add(3,drawGlyph('艸'),2.8,-2.0,.12);
   this.newRadical=add(3,drawGlyph('艹'),2.5,2.2,.5);
   for(const [i,word] of lessonWords.entries()){
-   const x=(i%3-1)*3.12,y=i<3?1.9:.12,z=i<3?-1.3:1.3;
+   const x=(i%3-1)*3.12,y=.12,z=i<3?-2.45:2.1;
    const card=add(4,drawGlyph(word,true),1.64,x,y,z);card.userData.word=word;this.cards.push(card);
-   if(i<3)scene.box(.18,1.8,.08,'#e6d9b8',this.groups[4],x,.96,z-.03);
   }
   // A narrow layered foot tab makes the standing paper meet the printed page.
   for(const x of [-3.2,0,3.2]){
@@ -73,18 +72,18 @@ export class LessonPaper extends T.Group{
   this.groups.forEach((group,i)=>{group.visible=i===step;group.rotation.x=-(1-clamp(rise))*1.38;});
   if(step===0){
    this.oracle.rotation.y=-(1-ease((p-.2)/.65))*.85;
-   this.plants.forEach((plant,i)=>{plant.rotation.x=-(1-ease((time-i*.15)/.8))*1.35;});
+   this.plants.forEach((plant,i)=>{plant.rotation.x=0;});
   }else if(step===1){
-   this.seal.rotation.y=-.13;this.kaishu.rotation.x=-(1-ease((time-1.3)/1.1))*1.35;
+   this.seal.rotation.y=-.13;this.kaishu.rotation.x=0;
   }else if(step===2){
    const assemble=ease(time/3.7);this.assembled.visible=assemble>=.995;this.component.visible=this.sound.visible=!this.assembled.visible;this.component.position.x=-3.1*(1-assemble);this.sound.position.x=3.1*(1-assemble);
    this.component.rotation.z=-(1-assemble)*.18;this.sound.rotation.z=(1-assemble)*.18;
   }else if(step===3){
    const fold=ease((time-1)/3.4);this.oldRadical.rotation.x=0;
-   this.newRadical.rotation.x=-(1-fold)*1.5;
+   this.newRadical.rotation.x=0;
    this.newRadical.position.y=.5+Math.sin(fold*Math.PI)*.24;
   }else if(step===4){
-   this.cards.forEach((card,i)=>{card.rotation.x=-(1-ease((time-i*.13)/.9))*1.38;});
+   this.cards.forEach((card,i)=>{card.rotation.x=0;});
   }
  }
  hotspots(camera,width,height){

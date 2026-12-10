@@ -1,11 +1,12 @@
-import {GrassLesson} from './lesson.js?v=storybook-20261211-1';
-import {mountReadingGuide} from './reading-guide.js?v=storybook-20261211-1';
-import {spreads,words,tokenize} from './data.js?v=storybook-20261211-1';
-import {VoicePlayer} from './audio.js?v=storybook-20261211-1';
-import {Garden} from './garden.js?v=storybook-20261211-1';
-import {mountMenu} from './menu.js?v=storybook-20261211-1';
-import {subscribeVolume} from './sound-settings.js?v=storybook-20261211-1';
-import {BackgroundMusic} from './music.js?v=storybook-20261211-1';
+import {loadBook} from './loading.js?v=storybook-20261211-2';
+import {GrassLesson} from './lesson.js?v=storybook-20261211-2';
+import {mountReadingGuide} from './reading-guide.js?v=storybook-20261211-2';
+import {spreads,words,tokenize} from './data.js?v=storybook-20261211-2';
+import {VoicePlayer} from './audio.js?v=storybook-20261211-2';
+import {Garden} from './garden.js?v=storybook-20261211-2';
+import {mountMenu} from './menu.js?v=storybook-20261211-2';
+import {subscribeVolume} from './sound-settings.js?v=storybook-20261211-2';
+import {BackgroundMusic} from './music.js?v=storybook-20261211-2';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let page=0,sentence=0,mode='cover',playing=false,demo=false,single=false,time=0,sentenceBase=0,scene,transition=false,viewEpoch=0;let toastTimer;
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3200)}
 const voice=new VoicePlayer(reason=>{toast(reason==='blocked'?'請點一下播放鍵，開始聆聽。':'這段音訊暫時未能播放，請稍後重試。')});void voice.init();const garden=new Garden(showWord,toast,()=>voice.stop());
@@ -25,7 +26,7 @@ function playPageTurn(){
 let preparingScene;
 function prepareScene(){
  if(!preparingScene){
-  preparingScene=import('./scene.js?v=storybook-20261211-1').then(({PaperScene})=>new PaperScene().init($('#book-stage'))).then(value=>{
+  preparingScene=import('./scene.js?v=storybook-20261211-2').then(({PaperScene})=>new PaperScene().init($('#book-stage'))).then(value=>{
    scene=value;
    if(mode==='cover'){
     scene.closeCover();
@@ -37,7 +38,7 @@ function prepareScene(){
   }).catch(error=>{
    console.error(error);
    $('#book-stage canvas')?.remove();
-   return null;
+   throw error;
   });
  }
  return preparingScene;
@@ -98,9 +99,6 @@ async function enter(index){
    const cover=$('#cover');
    cover.classList.remove('edge-hover');
    cover.classList.add('opening');
-   displayStoryPage(index);
-   $('#scene-fallback').hidden=false;
-   $('#scene-fallback').textContent='正在展開立體書頁…';
    const prepared=await prepareScene();
    if(prepared){await scene.ensureSpread(index);await scene.openCover(reducedMotion());}
   }else if(mode==='reader'||mode==='garden'||mode==='lesson'){
@@ -483,5 +481,20 @@ document.addEventListener('pointerdown',event=>{if(!event.target.closest('.page-
 document.addEventListener('keydown',event=>{if(!jumpList.hidden&&event.key==='Escape'){event.preventDefault();closePageJump(true)}});
 syncPageJump();
 renderText();
+void loadBook({
+ root:$('#book-loading'),areas:[$('header'),$('main'),$('#bee')],cover:$('#cover'),
+ message:$('#loading-message'),retry:$('#loading-retry'),
+ load:async report=>{
+  report('正在載入立體書與必要素材…');
+  const prepared=await prepareScene();
+  await prepared.ensureSpread(0);
+  report('正在展開封面…');
+  prepared.resize();
+  prepared.render(0,0,null);
+  if(prepared.renderer.getContext().isContextLost())throw new Error('WebGL context lost');
+  // Let the browser present the first rendered frame before unlocking controls.
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+ }
+});
 // Read-only diagnostics for deterministic acceptance checks; no credentials or student data.
 window.storybook={get state(){return {page,sentence,time,playing,mode,gardenStep:garden.state.step,leafOrder:[...garden.state.order],leafCount:garden.state.count,lessonStep:lesson.step,lessonTime:lesson.time,lessonPlaying:lesson.playing,music:{enabled:music.enabled,playing:music.playing,volume:music.audio.volume,src:music.audio.currentSrc||music.audio.src,loop:music.audio.loop},audio:{playing:voice.playing,src:voice.audio.currentSrc||voice.audio.src,time:voice.time,duration:Number.isFinite(voice.duration)?voice.duration:null}}},get scene(){return scene}};
