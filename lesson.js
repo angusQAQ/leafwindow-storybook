@@ -1,4 +1,4 @@
-import {lessonSteps,lessonWords,lessonSources} from './lesson-data.js?v=storybook-20261211-2';
+import {lessonSteps,lessonWords,lessonSources} from './lesson-data.js?v=storybook-20261211-6';
 export class GrassLesson{
  constructor(voice,openWord,onNavigate){
   this.voice=voice;this.openWord=openWord;this.step=0;this.time=0;this.playing=false;this.epoch=0;

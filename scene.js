@@ -1,11 +1,11 @@
-import {LessonPaper} from './lesson-paper.js?v=storybook-20261211-3';
-import {GardenPaper} from './garden-paper.js?v=storybook-20261211-2';
-import {storyShots} from './story-shots.js?v=storybook-20261211-2';
-import {spreads} from './data.js?v=storybook-20261211-2';
+import {LessonPaper} from './lesson-paper.js?v=storybook-20261211-6';
+import {GardenPaper} from './garden-paper.js?v=storybook-20261211-6';
+import {storyShots} from './story-shots.js?v=storybook-20261211-6';
+import {spreads} from './data.js?v=storybook-20261211-6';
 import * as T from './vendor/three.module.js';
-import {cropPrint,loadGenerated,ensureSpreadAssets,loadImage,mapPrint,inkSample,printTexture} from './generated-assets.js?v=storybook-20261211-5';
-import {WholeActor} from './whole-actor.js?v=storybook-20261211-5';
-import {printedCard} from './printed-card.js?v=storybook-20261211-2';
+import {cropPrint,loadGenerated,ensureSpreadAssets,loadImage,mapPrint,inkSample,printTexture} from './generated-assets.js?v=storybook-20261211-6';
+import {WholeActor} from './whole-actor.js?v=storybook-20261211-6';
+import {printedCard} from './printed-card.js?v=storybook-20261211-6';
 import {Spring,smootherstep as ease} from './vendor/paper-motion.js';
 const paper='#fffaf0';
 const leafRib=new T.Vector3(-1,.68,0).normalize();
@@ -35,7 +35,7 @@ const blocking=[
  [-1.76,.9,1.5,.64],[-3.7,.8,3.5,.7],[-2.78,1.1,2.55,.55],[-1.62,1.05,1.9,.8]
 ];
 export class PaperScene{
- async init(host){this.host=host;this.renderer=new T.WebGLRenderer({antialias:true,alpha:true});this.renderer.setPixelRatio(Math.min(devicePixelRatio,2));this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=T.PCFSoftShadowMap;this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1;host.prepend(this.renderer.domElement);this.scene=new T.Scene();this.camera=new T.PerspectiveCamera(32,1,.1,100);this.camera.position.set(0,9.8,17);this.camera.lookAt(0,1,0);this.skyLight=new T.HemisphereLight('#fff7eb','#b2ad8d',1.1);this.scene.add(this.skyLight);const light=new T.DirectionalLight('#fff8e8',1.7);light.position.set(-6,11,8);light.castShadow=true;light.shadow.mapSize.set(2048,2048);Object.assign(light.shadow.camera,{left:-10,right:10,top:10,bottom:-10});light.shadow.bias=-.0005;light.shadow.normalBias=.025;light.shadow.radius=4;this.scene.add(light);this.keyLight=light;const fill=new T.DirectionalLight('#edf0dc',.45);fill.position.set(0,5,10);this.scene.add(fill);this.fillLight=fill;
+ async init(host){this.host=host;this.renderer=new T.WebGLRenderer({antialias:true,alpha:true});this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=T.PCFSoftShadowMap;this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1;host.prepend(this.renderer.domElement);this.scene=new T.Scene();this.camera=new T.PerspectiveCamera(32,1,.1,100);this.camera.position.set(0,9.8,17);this.camera.lookAt(0,1,0);this.skyLight=new T.HemisphereLight('#fff7eb','#b2ad8d',1.1);this.scene.add(this.skyLight);const light=new T.DirectionalLight('#fff8e8',1.7);light.position.set(-6,11,8);light.castShadow=true;light.shadow.mapSize.set(1024,1024);Object.assign(light.shadow.camera,{left:-10,right:10,top:10,bottom:-10});light.shadow.bias=-.0005;light.shadow.normalBias=.025;light.shadow.radius=4;this.scene.add(light);this.keyLight=light;const fill=new T.DirectionalLight('#edf0dc',.45);fill.position.set(0,5,10);this.scene.add(fill);this.fillLight=fill;
  this.dayTint=new T.Color('#fff8e8');this.nightTint=new T.Color('#638ac9');
  this.skyDay=new T.Color('#fff7eb');this.skyNight=new T.Color('#a2b9ea');
  this.vistaDay=new T.Color('#ffffff');this.vistaNight=new T.Color('#6d8cb0');
@@ -135,7 +135,7 @@ export class PaperScene{
   };
   if(reduced){draw(1);return;}
   await new Promise(resolve=>{
-   const frame=now=>{const progress=ease(0,1400,now-start);draw(progress);if(progress<1)requestAnimationFrame(frame);else resolve();};
+   const frame=now=>{const progress=ease(0,1400,now-start);draw(progress);if(progress<1)requestAnimationFrame(frame);else {this.fold.reset(1);this.setCoverPose();resolve();}};
    requestAnimationFrame(frame);
   });
  }
@@ -149,7 +149,7 @@ export class PaperScene{
   if(reduced){
    this.coverProgress=1;
    this.setCoverPose();
-   this.fold.target=1;
+   this.fold.reset(1);
    return;
   }
   const start=performance.now();
@@ -158,7 +158,7 @@ export class PaperScene{
     this.coverProgress=ease(0,1110,now-start);
     if(this.coverProgress>.72)this.fold.target=1;
     if(this.coverProgress<1)requestAnimationFrame(frame);
-    else resolve();
+    else {this.fold.reset(1);this.setCoverPose();resolve();}
    };
    requestAnimationFrame(frame);
   });
@@ -282,7 +282,7 @@ export class PaperScene{
  for(const [x,z,size] of [[-5.1,2.55,.41],[5.0,1.85,.48],[-4.6,-2,.33]]){
    const sprig=printedCard(this.assets.plantCanvases[0],size,[.5,1],.025);
    sprig.position.set(x,.03,z);this.world.add(sprig);
- }this.fold.x=0;this.fold.v=0;this.fold.target=1;this.en=this.person('en');this.dou=this.person('dou');this.world.add(this.en,this.dou);this.en.position.set(-2.65,0,.65);this.dou.position.set(2.65,0,.2);this.dou.visible=index!==0;this.pot=this.plant(this.world);this.pot.position.set(0,index<7?1.67:.1,index<7?-1.02:.3);if(index<7&&index!==4){this.pot.scale.setScalar(.75);const windowGroup=new T.Group();windowGroup.position.y=1.2;windowGroup.position.z=1.7;middle.add(windowGroup);this.window(windowGroup);}else if(index>=7){this.box(8.8,.12,2.2,'#c3a17a',this.world,0,.58,-.65);for(const x of[-3.7,3.7])this.box(.12,.6,.16,'#a88c69',this.world,x,.28,-.65);for(let i=-5;i<=5;i++)this.box(.06,1.5,.04,'#b7c0a0',this.world,i,.9,-1.8);this.box(10.5,.08,.08,'#9eaf88',this.world,0,1.65,-1.8);this.pot.position.y=.68;const rail=printedCard(this.assets.environmentCanvases[2],1.7,[.5,1],.035);rail.position.set(0,.1,-1.7);rail.scale.x=2.8;this.world.add(rail);}
+ }this.fold.reset(0);this.fold.target=1;this.en=this.person('en');this.dou=this.person('dou');this.world.add(this.en,this.dou);this.en.position.set(-2.65,0,.65);this.dou.position.set(2.65,0,.2);this.dou.visible=index!==0;this.pot=this.plant(this.world);this.pot.position.set(0,index<7?1.67:.1,index<7?-1.02:.3);if(index<7&&index!==4){this.pot.scale.setScalar(.75);const windowGroup=new T.Group();windowGroup.position.y=1.2;windowGroup.position.z=1.7;middle.add(windowGroup);this.window(windowGroup);}else if(index>=7){this.box(8.8,.12,2.2,'#c3a17a',this.world,0,.58,-.65);for(const x of[-3.7,3.7])this.box(.12,.6,.16,'#a88c69',this.world,x,.28,-.65);for(let i=-5;i<=5;i++)this.box(.06,1.5,.04,'#b7c0a0',this.world,i,.9,-1.8);this.box(10.5,.08,.08,'#9eaf88',this.world,0,1.65,-1.8);this.pot.position.y=.68;const rail=printedCard(this.assets.environmentCanvases[2],1.7,[.5,1],.035);rail.position.set(0,.1,-1.7);rail.scale.x=2.8;this.world.add(rail);}
  for(const [part,x,y,z,height] of decorations[index]){
   const panel=printedCard(this.assets.decor[part],height,[.5,1],.035);
   panel.position.set(x,y,z);
@@ -376,7 +376,7 @@ export class PaperScene{
  renderGarden(state,fx,dt){
   this.setCoverPose();
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const rise=reduced?1:this.fold.step(dt);
+  const rise=reduced?1:this.stepFold(dt);
   this.gardenPaper.update(state,fx,rise);
   this.gardenCamera=true;
   const portrait=this.host.clientWidth<this.host.clientHeight;
@@ -398,13 +398,22 @@ export class PaperScene{
  renderLesson(step,time,dt){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   this.setCoverPose();this.gardenCamera=true;
-  this.lessonPaper.update(step,time,reduced||this.fold.target!==0?1:this.fold.step(dt),reduced);
+  this.lessonPaper.update(step,time,reduced||this.fold.target!==0?1:this.stepFold(dt),reduced);
   const portrait=this.host.clientWidth<600||this.host.clientWidth<this.host.clientHeight;
   this.lessonPaper.scale.setScalar(portrait?.82:1);
   this.camera.position.set(0,portrait?9.5:8.2,portrait?15.1:13.1);
   this.camera.zoom=portrait?1.0:1.08;this.camera.lookAt(0,1.2,0);this.camera.updateProjectionMatrix();
   this.animateTurn();this.renderer.render(this.scene,this.camera);
   return this.lessonPaper.hotspots(this.camera,this.host.clientWidth,this.host.clientHeight);
+ }
+ stepFold(dt){
+  let remaining=Math.max(0,Math.min(.5,dt));
+  while(remaining>0){const step=Math.min(1/120,remaining);this.fold.step(step);remaining-=step;}
+  return this.fold.x;
+ }
+ finishTurn(){
+  if(this.turnLeaf){this.book.remove(this.turnLeaf);this.turnLeaf.geometry.dispose();this.turnLeaf.material.dispose();this.turnLeaf=null;}
+  this.turnContent=null;
  }
  finishLessonTurn(){
   this.turnContent=null;
@@ -429,7 +438,7 @@ export class PaperScene{
  }
  animateTurn(){
   if(!this.turnLeaf)return;
-  const progress=ease(0,650,performance.now()-this.turnStart);
+  const progress=ease(0,500,performance.now()-this.turnStart);
   const geometry=this.turnLeaf.geometry,position=geometry.attributes.position;
   for(let i=0;i<position.count;i++){
    const u=(i%37)/36,z=(Math.floor(i/37)/12-.5)*7.3;
@@ -446,11 +455,24 @@ export class PaperScene{
    this.book.remove(this.turnLeaf);geometry.dispose();this.turnLeaf.material.dispose();this.turnLeaf=null;this.turnContent=null;
   }
  }
+ fitVisibleCharacters(){
+  this.scene.updateMatrixWorld(true);this.camera.updateMatrixWorld(true);
+  let extent=1;
+  for(const actor of [this.en,this.dou]){
+   const mesh=actor?.currentMesh;if(!actor?.visible||!mesh?.visible)continue;
+   if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox();const bounds=mesh.geometry.boundingBox;
+   for(const x of [bounds.min.x,bounds.max.x])for(const y of [bounds.min.y,bounds.max.y])for(const z of [bounds.min.z,bounds.max.z]){
+    this.projected.set(x,y,z);mesh.localToWorld(this.projected);this.projected.project(this.camera);
+    extent=Math.max(extent,Math.abs(this.projected.x)/.92,Math.abs(this.projected.y)/.92);
+   }
+  }
+  if(extent>1){this.camera.zoom/=extent;this.camera.updateProjectionMatrix();}
+ }
  drawFrame(t,dt,voice,sentence){
  if(this.gardenCamera){this.gardenCamera=false;this.resize();}
  if(!this.world)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const f=reduced?1:this.fold.step(Math.min(dt,.04));
+ const f=reduced?1:this.stepFold(dt);
  this.world.visible=f>.43;
  this.world.rotation.x=-(1-f)*1.15;
  this.layers.forEach((layer,index)=>layer.rotation.x=-(1-ease(.05+index*.13,1,f))*.57);
@@ -468,7 +490,7 @@ export class PaperScene{
   const walk=ease(start,second*.72,t),place=ease(second*.68,second,t);
   this.en.position.x=-4+walk*1.4;
   this.en.position.z=.65-walk*.69;
-  this.pot.position.set(this.en.position.x+.5+place*.35,2.05-place*.38,.45-place*1.47);
+  this.pot.position.set(this.en.position.x+.5+place*.35,2.05-place*.38,T.MathUtils.lerp(this.en.position.z+.08,-1.02,place));
   const emergence=ease(second,third,t);
   this.sprouts.forEach((blade,i)=>{
    const growth=ease(second+i*.21,third,t);
@@ -516,7 +538,7 @@ export class PaperScene{
  if(this.index===7){
   const walk=ease(start,second,t),rest=ease(second*.65,second,t);
   this.en.position.x=-3.7+walk*1.1;
-  this.pot.position.set(this.en.position.x+.58+rest*1.96,1.85-rest*1.17,.43-rest*.43);
+  this.pot.position.set(this.en.position.x+.58+rest*1.96,1.85-rest*1.17,T.MathUtils.lerp(this.en.position.z+.08,0,rest));
   this.animateBalcony(t,third,fourth,end);
  }
  this.tintDaylight();
@@ -566,6 +588,7 @@ export class PaperScene{
  this.camera.zoom=T.MathUtils.lerp(.96,1+(this.shotView.z-1)*reveal,open);
  this.camera.lookAt(T.MathUtils.lerp(closedTarget,this.shotView.x*reveal,open),.80+open*(.95+(this.shotView.y-1.75)*reveal),0);
  this.camera.updateProjectionMatrix();
+ if(open>=.999&&f>.95)this.fitVisibleCharacters();
  this.renderer.render(this.scene,this.camera);
  }
  makeSketchbook(){
@@ -726,5 +749,13 @@ export class PaperScene{
   this.projected.project(this.camera);
   return {x:(this.projected.x+1)*50,y:(1-this.projected.y)*50};
  }
- render(t,dt,voice,sentence){this.drawFrame(this.captureTime??t,dt,voice,sentence)}
+ render(t,dt,voice,sentence){
+  const moment=this.captureTime??t,now=performance.now();
+  const key=[this.index,moment,voice,sentence,this.coverProgress,this.coverGuided,this.coverEdge].join(':');
+  const changed=this.needsCoverDraw||this.gardenCamera||key!==this.lastDrawKey;
+  if(changed)this.lastVisualChange=now;
+  const moving=this.turnLeaf||Math.abs(this.fold.x-this.fold.target)>.001||Math.abs(this.fold.v)>.01||this.sheets.some(page=>Math.abs(page.lift-page.target)>.001);
+  if(!changed&&!moving&&now-this.lastVisualChange>500)return;
+  this.drawFrame(moment,dt,voice,sentence);this.lastDrawKey=key;this.needsCoverDraw=false;
+ }
 }

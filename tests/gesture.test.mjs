@@ -43,7 +43,7 @@ test('a second pointer cannot replace or cancel the first active drag',()=>{
 
 test('reduced-motion opening applies the open cover pose before entering the garden',async()=>{
  const {PaperScene}=await import('../scene.js');
- const scene={coverProgress:0,fold:{target:0},setCoverPose(){this.appliedProgress=this.coverProgress}};
+ const scene={coverProgress:0,fold:{target:0,reset(x){this.target=x;this.x=x}},setCoverPose(){this.appliedProgress=this.coverProgress}};
  await PaperScene.prototype.openCover.call(scene,true);
  assert.equal(scene.appliedProgress,1);assert.equal(scene.fold.target,1);
 });

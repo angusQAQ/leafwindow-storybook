@@ -1,12 +1,12 @@
-import {loadBook} from './loading.js?v=storybook-20261211-2';
-import {GrassLesson} from './lesson.js?v=storybook-20261211-4';
-import {mountReadingGuide} from './reading-guide.js?v=storybook-20261211-2';
-import {spreads,words,tokenize} from './data.js?v=storybook-20261211-2';
-import {VoicePlayer} from './audio.js?v=storybook-20261211-2';
-import {Garden} from './garden.js?v=storybook-20261211-5';
-import {mountMenu} from './menu.js?v=storybook-20261211-2';
-import {subscribeVolume} from './sound-settings.js?v=storybook-20261211-2';
-import {BackgroundMusic} from './music.js?v=storybook-20261211-2';
+import {loadBook} from './loading.js?v=storybook-20261211-6';
+import {GrassLesson} from './lesson.js?v=storybook-20261211-6';
+import {mountReadingGuide} from './reading-guide.js?v=storybook-20261211-6';
+import {spreads,words,tokenize} from './data.js?v=storybook-20261211-6';
+import {VoicePlayer} from './audio.js?v=storybook-20261211-6';
+import {Garden} from './garden.js?v=storybook-20261211-6';
+import {mountMenu} from './menu.js?v=storybook-20261211-6';
+import {subscribeVolume} from './sound-settings.js?v=storybook-20261211-6';
+import {BackgroundMusic} from './music.js?v=storybook-20261211-6';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let page=0,sentence=0,mode='cover',playing=false,demo=false,single=false,time=0,sentenceBase=0,scene,transition=false,viewEpoch=0;let toastTimer;
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3200)}
 const voice=new VoicePlayer(reason=>{toast(reason==='blocked'?'請點一下播放鍵，開始聆聽。':'這段音訊暫時未能播放，請稍後重試。')});void voice.init();const garden=new Garden(showWord,toast,()=>voice.stop());
@@ -23,10 +23,32 @@ function playPageTurn(){
  pageTurnSound.play().catch(()=>{});
 }
 
+let abandonPreparation,pendingNavigation,transitionTimer,navigationFailed=false,transitionStart=0,lastNavigationMs=0;
+function queueNavigation(action){pendingNavigation=action;abandonPreparation?.();}
+async function preparePage(work){
+ const abandoned=new Promise((resolve,reject)=>{abandonPreparation=()=>reject(new DOMException('Page selection changed','AbortError'))});
+ try{return await Promise.race([work,abandoned]);}finally{abandonPreparation=null;}
+}
+function beginTransition(){
+ transitionStart=performance.now();transition=true;navigationFailed=false;$('#navigation-status').hidden=true;
+ clearTimeout(transitionTimer);
+ transitionTimer=setTimeout(()=>{$('#navigation-message').textContent='正在準備書頁，請稍候…';$('#navigation-retry').hidden=true;$('#navigation-status').hidden=false;},180);
+}
+function endTransition(){
+ lastNavigationMs=Math.round(performance.now()-transitionStart);transition=false;clearTimeout(transitionTimer);
+ if(!navigationFailed)$('#navigation-status').hidden=true;
+ const next=pendingNavigation;pendingNavigation=null;if(next)queueMicrotask(next);
+}
+function navigationError(error,retry){
+ console.error(error);navigationFailed=true;clearTimeout(transitionTimer);
+ if(scene){scene.fold.target=1;scene.needsCoverDraw=true;}
+ $('#navigation-message').textContent='這一頁暫時未能載入。你可以重試，或選擇其他頁。';
+ $('#navigation-retry').hidden=false;$('#navigation-retry').onclick=retry;$('#navigation-status').hidden=false;
+}
 let preparingScene;
 function prepareScene(){
  if(!preparingScene){
-  preparingScene=import('./scene.js?v=storybook-20261211-5').then(({PaperScene})=>new PaperScene().init($('#book-stage'))).then(value=>{
+  preparingScene=import('./scene.js?v=storybook-20261211-6').then(({PaperScene})=>new PaperScene().init($('#book-stage'))).then(value=>{
    scene=value;
    if(mode==='cover'){
     scene.closeCover();
@@ -50,7 +72,7 @@ function resetCoverPresentation(){
  scene.closeCover();
  document.body.classList.add('cover-live');
  $('#reader').hidden=false;
- scene.resize();
+ scene.resize();window.scrollTo({top:0,behavior:'auto'});
 }
 function pause(){playing=false;voice.pause();if(mode==='lesson')lesson.pause();setActive()}
 function stop(){pause();voice.stop();viewEpoch++}
@@ -61,9 +83,10 @@ async function turnPaper(direction){
  playPageTurn();
  scene.fold.target=0;
  if(!reducedMotion()){
-  await wait(230);
+  await wait(180);
   scene.beginTurn(direction);
-  await wait(650);
+  await wait(500);
+  scene.finishTurn();
  }
 }
 function displayStoryPage(index){
@@ -83,14 +106,16 @@ function displayStoryPage(index){
  $('#cover-screen').hidden=true;
  $('#reader').hidden=false;
  document.body.classList.remove('cover-live');
- syncPageJump();
+ syncPageJump();window.scrollTo({top:0,behavior:'auto'});
 }
 async function enter(index){
- if(transition||index<0)return;
+ if(index<0)return;
+ if(transition){queueNavigation(()=>enter(index));return;}
+ if(mode==='reader'&&page===index){$('#navigation-status').hidden=true;return;}
  if(mode==='ended')$('.brand').click();
  music.start();
  if(index>=spreads.length){await startGarden();return;}
- transition=true;
+ beginTransition();
  stop();
  const epoch=viewEpoch;
  const fromCover=mode==='cover';
@@ -102,9 +127,9 @@ async function enter(index){
    cover.classList.remove('edge-hover');
    cover.classList.add('opening');
    const prepared=await prepareScene();
-   if(prepared){await scene.ensureSpread(index);await scene.openCover(reducedMotion());}
+   if(prepared){await preparePage(scene.ensureSpread(index));await scene.openCover(reducedMotion());}
   }else if(mode==='reader'||mode==='garden'||mode==='lesson'){
-   await scene?.ensureSpread(index);
+   await preparePage(scene.ensureSpread(index));
    await turnPaper(direction);
   }
   if(epoch!==viewEpoch)return;
@@ -112,7 +137,7 @@ async function enter(index){
   displayStoryPage(index);
   try{
    if(!scene)throw new Error('無法啟用立體場景');
-   if(!fromCover||scene.index!==index)scene.setSpread(index);
+   if(!fromCover||scene.index!==index)scene.setSpread(index,false);
    $('#scene-fallback').hidden=true;
   }catch(error){
    console.error(error);
@@ -124,8 +149,8 @@ async function enter(index){
    $('#scene-fallback').replaceChildren(message,retry);
   }
   if(!guide.active)autoplaySpread();
- }finally{
-  transition=false;
+ }catch(error){if(error.name!=='AbortError')navigationError(error,()=>enter(index));}finally{
+  endTransition();
   $('#cover').classList.remove('opening');
  }
 }
@@ -200,11 +225,12 @@ function setLearningText(element,text){
 function showWord(word){pause();const d=words[word];$('#word-content').replaceChildren();const h=document.createElement('h2');setLearningText(h,word);const b=document.createElement('button');b.className='leaf pronounce';b.textContent='▶ 聽讀音';b.onclick=()=>readWord(word);const p=document.createElement('p');setLearningText(p,d.meaning);const pairs=document.createElement('div');pairs.className='pairs';d.pairs.forEach(w=>{const btn=document.createElement('button');btn.className='word';setLearningText(btn,w);btn.onclick=()=>readWord(w);pairs.append(btn)});const ex=document.createElement('p');setLearningText(ex,d.example);const eb=document.createElement('button');eb.className='leaf';eb.textContent='▶ 聽例句';eb.onclick=()=>voice.play('example:'+word,()=>{});$('#word-content').append(h,b,p,pairs,ex,eb);$('#word-dialog').showModal();}
 async function startGarden(){
  if(mode==='ended')$('.brand').click();
- if(transition||mode==='garden')return;
+ if(transition){queueNavigation(()=>startGarden());return;}
+ if(mode==='garden')return;
  music.start();
  garden.sounds.unlock();void garden.sounds.preload();
  const introduce=mode==='reader'&&page===spreads.length-1;
- transition=true;
+ beginTransition();
  stop();
  const epoch=viewEpoch;
  const fromCover=mode==='cover';
@@ -231,7 +257,7 @@ async function startGarden(){
   $('#next').hidden=!(garden.state.done&&!garden.state.busy);
   $('#next').textContent='草字頭的故事 ›';
   $('#next').setAttribute('aria-label','下一頁：草字頭的字源教學');
-  scene?.activateGarden();
+  scene?.activateGarden();window.scrollTo({top:0,behavior:'auto'});
   garden.sounds.unlock();
   syncPageJump();
   if(introduce){
@@ -239,15 +265,16 @@ async function startGarden(){
    if(intro){garden.prompt.textContent=intro.text;void voice.play('garden:intro',()=>{if(mode==='garden')garden.update()});}
   }
  }finally{
-  transition=false;
+  endTransition();
  }
 }
 async function startLesson(){
- if(transition||mode==='lesson')return;
+ if(transition){queueNavigation(()=>startLesson());return;}
+ if(mode==='lesson')return;
  if(mode==='ended')$('.brand').click();
  music.start();
  garden.sounds.stop();
- transition=true;stop();const epoch=viewEpoch,fromCover=mode==='cover';
+ beginTransition();stop();const epoch=viewEpoch,fromCover=mode==='cover';
  try{
   if(fromCover){const prepared=await prepareScene();if(prepared)await scene.openCover(reducedMotion())}else await turnPaper(1);
   if(epoch!==viewEpoch)return;
@@ -255,27 +282,28 @@ async function startLesson(){
   $('#cover-screen').hidden=true;$('#reader').hidden=false;$('#garden').hidden=true;$('#garden-tools').hidden=true;
   $('#reader').classList.add('garden-reading');$('.theatre').classList.remove('garden-open');$('.theatre').classList.add('lesson-open');
   $('#actor-cue').hidden=true;$('#scene-fallback').hidden=true;$('#prev').disabled=false;$('#next').hidden=true;
-  scene?.activateLesson();lesson.enter();syncPageJump();
- }finally{transition=false}
+  scene?.activateLesson();lesson.enter();syncPageJump();window.scrollTo({top:0,behavior:'auto'});
+ }finally{endTransition()}
 }
 async function turnLesson(direction){
- if(transition||mode!=='lesson')return;
+ if(transition){queueNavigation(()=>turnLesson(direction));return;}
+ if(mode!=='lesson')return;
  const next=lesson.step+direction;
  if(next<0){await startGarden();return;}
  if(next>=5)return;
- transition=true;lesson.pause();
- try{await turnPaper(direction);if(mode==='lesson'){scene?.finishLessonTurn();lesson.go(next);}}finally{transition=false;}
+ beginTransition();lesson.pause();
+ try{await turnPaper(direction);if(mode==='lesson'){scene?.finishLessonTurn();lesson.go(next);}}finally{endTransition();}
 }
 async function finishBook(){
  if(transition||mode!=='lesson'||!lesson.finished)return;
- transition=true;lesson.pause();mode='closing';
+ beginTransition();lesson.pause();mode='closing';
  $('#close-book').hidden=true;lesson.leave();$('#reader').classList.add('book-ended');
  $('.theatre').classList.remove('lesson-open');
  try{
   playPageTurn();await scene.closeBook(reducedMotion());mode='ended';
   $('#ending-message').hidden=false;$('#ending-message').focus({preventScroll:true});
   $('#ending-message').scrollIntoView({block:'nearest',behavior:reducedMotion()?'auto':'smooth'});
- }finally{transition=false}
+ }finally{endTransition()}
 }
 $('#close-book').onclick=()=>finishBook();
 $('#read-again').onclick=()=>$('.brand').click();
@@ -294,7 +322,7 @@ $('#next').onclick=async()=>{
  if(mode==='garden'){if(garden.state.done&&!garden.state.busy)await startLesson();return;}
  await enter(page+1);
  if(guide.complete('next')&&mode==='reader')autoplaySpread();
-};$('.brand').onclick=e=>{e.preventDefault();if(transition)return;$('#ending-message').hidden=true;$('#reader').classList.remove('book-ended');stop();garden.sounds.stop();lesson.leave();$('.theatre').classList.remove('lesson-open');mode='cover';
+};$('.brand').onclick=e=>{e.preventDefault();if(transition){queueNavigation(()=>$('.brand').click());return;}$('#ending-message').hidden=true;$('#reader').classList.remove('book-ended');stop();garden.sounds.stop();lesson.leave();$('.theatre').classList.remove('lesson-open');mode='cover';
  $('#reader').hidden=$('#garden').hidden=$('#garden-tools').hidden=true;
  $('#reader').classList.remove('garden-reading');
  $('.theatre').classList.remove('garden-open');
@@ -340,7 +368,7 @@ function updateActorCue(){
 }
 let appliedNight=0;
 function tick(now){
- const dt=Math.min(.05,(now-last)/1000);
+ const dt=Math.min(.5,(now-last)/1000);
  last=now;
  if(mode==='reader'){
   if(playing){
@@ -451,7 +479,7 @@ $('#book-stage').onpointerup=e=>{
  }
 };
 document.addEventListener('keydown',e=>{
- if(guide.active||$('dialog[open]')||/BUTTON|INPUT/.test(document.activeElement.tagName))return;
+ if(guide.active||$('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
  if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
  const direction=e.key==='ArrowRight'?1:-1;
  if(mode==='lesson'){e.preventDefault();turnLesson(direction);}
@@ -484,7 +512,6 @@ for(const item of [{id:'cover',label:'封面'},...spreads.map((spread,index)=>({
  const button=document.createElement('button');button.type='button';button.dataset.page=item.id;
  button.textContent=item.label;if(item.title)button.title=item.title;
  button.onclick=async()=>{
-  if(transition)return;
   closePageJump();
   if(item.id==='cover')$('.brand').click();
   else if(item.id==='garden')await startGarden();
@@ -518,4 +545,4 @@ void loadBook({
  }
 });
 // Read-only diagnostics for deterministic acceptance checks; no credentials or student data.
-window.storybook={get state(){return {page,sentence,time,playing,mode,gardenStep:garden.state.step,leafOrder:[...garden.state.order],leafCount:garden.state.count,lessonStep:lesson.step,lessonTime:lesson.time,lessonPlaying:lesson.playing,music:{enabled:music.enabled,playing:music.playing,volume:music.audio.volume,src:music.audio.currentSrc||music.audio.src,loop:music.audio.loop},audio:{playing:voice.playing,src:voice.audio.currentSrc||voice.audio.src,time:voice.time,duration:Number.isFinite(voice.duration)?voice.duration:null}}},get scene(){return scene}};
+window.storybook={get state(){return {transition,lastNavigationMs,page,sentence,time,playing,mode,gardenStep:garden.state.step,leafOrder:[...garden.state.order],leafCount:garden.state.count,lessonStep:lesson.step,lessonTime:lesson.time,lessonPlaying:lesson.playing,music:{enabled:music.enabled,playing:music.playing,volume:music.audio.volume,src:music.audio.currentSrc||music.audio.src,loop:music.audio.loop},audio:{playing:voice.playing,src:voice.audio.currentSrc||voice.audio.src,time:voice.time,duration:Number.isFinite(voice.duration)?voice.duration:null}}},get scene(){return scene}};
