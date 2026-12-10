@@ -67,3 +67,12 @@ test('only an accepted planting action starts a sound, and skip cancels it',()=>
  globalThis.requestAnimationFrame=callback=>callback();g.leaves={querySelector(){return null}};
  g.skipPlanting();assert.equal(stopped,1);
 });
+
+test('first pointer press begins a drag and pointer clicks do not require tool selection',()=>{
+ const {g,button,event}=fixture();let prevented=false;
+ const down={...event(1,30,40),preventDefault(){prevented=true}};
+ button.onpointerdown(down);assert.ok(prevented);assert.equal(g.drag.key,'soil');assert.equal(g.selected,undefined);
+ button.onpointermove(event(1,250,180));button.onpointerup(event(1,250,180));
+ button.onclick({detail:1});assert.equal(g.state.step,2);assert.equal(g.selected,null);
+ let nativePrevented=false;button.ondragstart({preventDefault(){nativePrevented=true}});assert.ok(nativePrevented);
+});

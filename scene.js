@@ -1,4 +1,4 @@
-import {LessonPaper} from './lesson-paper.js?v=storybook-20261211-2';
+import {LessonPaper} from './lesson-paper.js?v=storybook-20261211-3';
 import {GardenPaper} from './garden-paper.js?v=storybook-20261211-2';
 import {storyShots} from './story-shots.js?v=storybook-20261211-2';
 import {spreads} from './data.js?v=storybook-20261211-2';
@@ -371,11 +371,14 @@ export class PaperScene{
   return this.lessonPaper.hotspots(this.camera,this.host.clientWidth,this.host.clientHeight);
  }
  finishLessonTurn(){
+  this.turnContent=null;
   if(this.turnLeaf){this.book.remove(this.turnLeaf);this.turnLeaf.geometry.dispose();this.turnLeaf.material.dispose();this.turnLeaf=null;}
   if(this.lessonPaper){this.lessonPaper.rotation.z=0;this.lessonPaper.visible=true;}
   this.fold.reset(0);this.fold.target=1;
  }
  beginTurn(direction=1){
+  // Only carry content belonging to the outgoing spread, never a newly mounted lesson.
+  this.turnContent=this.lessonPaper?.visible?this.lessonPaper:null;
   const edge=this.sheets[direction>0?1:0];
   this.turnCurl={z:edge.z,lift:edge.lift};
   edge.target=0;
@@ -399,12 +402,12 @@ export class PaperScene{
    const curl=this.turnCurl.lift*(1-progress)*Math.pow(u,6)*along*along;
    position.setXYZ(i,this.turnDirection*u*6.1*Math.cos(angle),.15+u*6.1*Math.sin(angle)+curl,z);
   }
-  if(this.lessonPaper?.visible){
-   this.lessonPaper.rotation.z=this.turnDirection*Math.PI*progress;
+  if(this.turnContent){
+   this.turnContent.rotation.z=this.turnDirection*Math.PI*progress;
   }
   position.needsUpdate=true;geometry.computeVertexNormals();
   if(progress===1){
-   this.book.remove(this.turnLeaf);geometry.dispose();this.turnLeaf.material.dispose();this.turnLeaf=null;
+   this.book.remove(this.turnLeaf);geometry.dispose();this.turnLeaf.material.dispose();this.turnLeaf=null;this.turnContent=null;
   }
  }
  drawFrame(t,dt,voice,sentence){

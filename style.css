@@ -284,3 +284,10 @@ body::before{filter:brightness(calc(1 - var(--story-night,0) * .29)) saturate(ca
 .loading-leaf{font-size:64px;color:#526e45}.loading-card h1{font-size:28px}.loading-card p{font-size:20px;line-height:1.6;min-height:3.2em}
 .loading-card progress{width:75%;accent-color:#526e45}#book-loading[aria-busy="false"] progress{display:none}
 #cover:disabled{cursor:wait}
+
+/* Reserve space above the growing plant for the sun and its action label. */
+.theatre.garden-open{--sun-size:clamp(76px,12vw,116px);margin-top:calc(var(--sun-size) + 52px)}
+.theatre.garden-open #sun{left:50%;top:calc(0px - var(--sun-size) - 44px);translate:-50% 0;width:var(--sun-size);height:var(--sun-size)}
+#garden-tools .tool{cursor:grab;user-select:none;-webkit-user-select:none}
+#garden-tools .tool:active{cursor:grabbing;translate:none}
+#garden-tools .tool img{pointer-events:none;-webkit-user-drag:none}

@@ -49,3 +49,13 @@ test('lesson glyphs start upright even at narration time zero',async()=>{
  paper.update(3,0,1,false);assert.equal(paper.newRadical.rotation.x,0);assert.equal(paper.oldRadical.rotation.x,0);
  paper.update(4,0,1,false);assert.ok(paper.cards.every(c=>c.rotation.x===0));
 });
+
+test('an outgoing garden page cannot turn newly mounted lesson content upside down',async()=>{
+ const {PaperScene}=await import('../scene.js');
+ const scene=Object.create(PaperScene.prototype);
+ scene.lessonPaper={visible:false,rotation:{z:0}};
+ scene.sheets=[{z:0,lift:0},{z:0,lift:0}];scene.assets={mat:null};scene.book={add(){},remove(){}};
+ scene.beginTurn(1);assert.equal(scene.turnContent,null);
+ scene.lessonPaper.visible=true;scene.turnStart=performance.now()-700;
+ scene.animateTurn();assert.equal(scene.lessonPaper.rotation.z,0);
+});

@@ -100,16 +100,19 @@ export class Garden {
   button.setAttribute('aria-pressed','false');
   button.disabled=this.state.busy||key!==this.state.expected;
   button.setAttribute('aria-disabled',String(button.disabled));
-  button.setAttribute('aria-label',names[key]+'：拖到花盆，或選取後點花盆');
+  button.setAttribute('aria-label',names[key]+'：拖到花盆，或使用鍵盤選取後點花盆');
   const url=this.iconURLs?.[tools.indexOf(key)];
   if(url){
    const image=new Image();
-   image.src=url;image.alt='';
+   image.src=url;image.alt='';image.draggable=false;
    const icon=document.createElement('span');
    icon.append(image);button.append(icon);
   }
   button.append(names[key]);
-  button.onclick=()=>{
+  button.ondragstart=event=>event.preventDefault();
+  button.onclick=event=>{
+   // Pointer users drag immediately; keyboard activation keeps an accessible alternative.
+   if(event.detail!==0)return;
    if(key!==this.state.expected||this.state.busy)return;
    this.selected=key;
    for(const item of this.toolbox.children){
@@ -120,6 +123,7 @@ export class Garden {
   };
   button.onpointerdown=event=>{
    if(this.drag||key!==this.state.expected||this.state.busy||event.button!==0)return;
+   event.preventDefault?.();
    this.sounds?.unlock();
    this.drag={key,id:event.pointerId,startX:event.clientX,startY:event.clientY,x:event.clientX,y:event.clientY};
    button.setPointerCapture(event.pointerId);
@@ -224,10 +228,12 @@ export class Garden {
  drawAction(c,fx,points,width,height){
   const {mouth,radius}=points,{key,progress:p}=fx;
   if(key==='sun'){
-   const beam=c.createLinearGradient(width*.12,height*.13,mouth.x,mouth.y);
+   const sun=this.sun.getBoundingClientRect(),stage=this.stage.getBoundingClientRect();
+   const sx=sun.left+sun.width/2-stage.left,sy=sun.top+sun.height/2-stage.top;
+   const beam=c.createLinearGradient(sx,sy,mouth.x,mouth.y);
    beam.addColorStop(0,'#ffdc7b');beam.addColorStop(1,'#fff3a633');
    c.save();c.globalAlpha=Math.sin(Math.PI*p)*.47;c.fillStyle=beam;
-   c.beginPath();c.moveTo(width*.11,height*.14);
+   c.beginPath();c.moveTo(sx,sy);
    c.lineTo(mouth.x+radius*1.7,mouth.y+100);
    c.lineTo(mouth.x-radius,mouth.y+55);c.closePath();c.fill();c.restore();
    return;

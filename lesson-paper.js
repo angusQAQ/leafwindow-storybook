@@ -72,7 +72,7 @@ export class LessonPaper extends T.Group{
   this.groups.forEach((group,i)=>{group.visible=i===step;group.rotation.x=-(1-clamp(rise))*1.38;});
   if(step===0){
    this.oracle.rotation.y=-(1-ease((p-.2)/.65))*.85;
-   this.plants.forEach((plant,i)=>{plant.rotation.x=0;});
+   this.plants.forEach((plant,i)=>{plant.rotation.x=0;plant.rotation.z=Math.sin(time*1.6+i*.8)*.035;});
   }else if(step===1){
    this.seal.rotation.y=-.13;this.kaishu.rotation.x=0;
   }else if(step===2){
