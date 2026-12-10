@@ -13,6 +13,7 @@ export class GrassLesson{
   const hotspots=document.querySelector('#lesson-hotspots');
   for(const word of lessonWords){const b=document.createElement('button');b.className='lesson-word-hit';b.setAttribute('aria-label','學習「'+word+'」字');b.onclick=()=>{this.pause();this.openWord(word)};hotspots.append(b);}
  }
+ get finished(){return this.step===lessonSteps.length-1&&this.time>=lessonSteps[this.step].duration&&!this.playing}
  enter(){this.root.hidden=false;this.controls.hidden=false;this.go(0)}
  leave(){this.pause();this.root.hidden=true;this.controls.hidden=true}
  go(step){if(step<0||step>=lessonSteps.length)return;this.pause();this.step=step;this.time=0;this.update();this.play()}

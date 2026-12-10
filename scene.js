@@ -103,6 +103,42 @@ export class PaperScene{
   board.material.map=this.assets.cover;
   hinge.visible=false;
  }
+ resetEnding(){
+  if(!this.endingHinge)return;
+  for(const item of this.endingItems)this.book.add(item);
+  this.book.remove(this.endingHinge);this.endingHinge=null;this.endingItems=[];
+  this.gardenCamera=true;
+ }
+ async closeBook(reduced){
+  this.finishLessonTurn();
+  this.scene.updateMatrixWorld(true);
+  const hinge=new T.Group();hinge.name='right-to-left-closing-book';this.book.add(hinge);
+  this.endingHinge=hinge;
+  this.endingItems=this.book.children.filter(item=>item!==hinge&&item.isMesh&&item.position.x>0);
+  for(const item of this.endingItems)hinge.add(item);
+  const cover=this.coverHinge.clone(true);cover.visible=true;cover.rotation.z=0;cover.position.y=-.38;
+  // The outside of the back cover faces the reader after closing to the left.
+  const lining=cover.children[2];
+  lining.material=this.coverFace.material;lining.rotation.z=Math.PI;
+  hinge.add(cover);this.coverHinge.visible=false;
+  this.world.visible=false;if(this.gardenPaper)this.gardenPaper.visible=false;
+  const start=performance.now(),cameraStart=this.camera.position.clone();
+  const draw=progress=>{
+   hinge.rotation.z=Math.PI*progress;
+   if(this.lessonPaper){
+    this.lessonPaper.update(this.lessonPaper.step,20,Math.max(0,1-progress*5),reduced);
+    this.lessonPaper.visible=progress<.2;
+   }
+   this.camera.position.copy(cameraStart);this.camera.position.x=-3.1*progress;
+   this.camera.lookAt(-3.1*progress,.6,0);this.camera.updateProjectionMatrix();
+   this.renderer.render(this.scene,this.camera);
+  };
+  if(reduced){draw(1);return;}
+  await new Promise(resolve=>{
+   const frame=now=>{const progress=ease(0,1400,now-start);draw(progress);if(progress<1)requestAnimationFrame(frame);else resolve();};
+   requestAnimationFrame(frame);
+  });
+ }
  closeCover(){
   this.coverProgress=0;
   this.needsCoverDraw=true;

@@ -1,5 +1,5 @@
 import {loadBook} from './loading.js?v=storybook-20261211-2';
-import {GrassLesson} from './lesson.js?v=storybook-20261211-2';
+import {GrassLesson} from './lesson.js?v=storybook-20261211-4';
 import {mountReadingGuide} from './reading-guide.js?v=storybook-20261211-2';
 import {spreads,words,tokenize} from './data.js?v=storybook-20261211-2';
 import {VoicePlayer} from './audio.js?v=storybook-20261211-2';
@@ -26,7 +26,7 @@ function playPageTurn(){
 let preparingScene;
 function prepareScene(){
  if(!preparingScene){
-  preparingScene=import('./scene.js?v=storybook-20261211-3').then(({PaperScene})=>new PaperScene().init($('#book-stage'))).then(value=>{
+  preparingScene=import('./scene.js?v=storybook-20261211-4').then(({PaperScene})=>new PaperScene().init($('#book-stage'))).then(value=>{
    scene=value;
    if(mode==='cover'){
     scene.closeCover();
@@ -45,6 +45,7 @@ function prepareScene(){
 }
 function resetCoverPresentation(){
  if(!scene)return;
+ scene.resetEnding();
  if(scene.index!==0||scene.gardenPaper?.visible||scene.lessonPaper?.visible)scene.setSpread(0);
  scene.closeCover();
  document.body.classList.add('cover-live');
@@ -86,6 +87,7 @@ function displayStoryPage(index){
 }
 async function enter(index){
  if(transition||index<0)return;
+ if(mode==='ended')$('.brand').click();
  music.start();
  if(index>=spreads.length){await startGarden();return;}
  transition=true;
@@ -197,6 +199,7 @@ function setLearningText(element,text){
 }
 function showWord(word){pause();const d=words[word];$('#word-content').replaceChildren();const h=document.createElement('h2');setLearningText(h,word);const b=document.createElement('button');b.className='leaf pronounce';b.textContent='▶ 聽讀音';b.onclick=()=>readWord(word);const p=document.createElement('p');setLearningText(p,d.meaning);const pairs=document.createElement('div');pairs.className='pairs';d.pairs.forEach(w=>{const btn=document.createElement('button');btn.className='word';setLearningText(btn,w);btn.onclick=()=>readWord(w);pairs.append(btn)});const ex=document.createElement('p');setLearningText(ex,d.example);const eb=document.createElement('button');eb.className='leaf';eb.textContent='▶ 聽例句';eb.onclick=()=>voice.play('example:'+word,()=>{});$('#word-content').append(h,b,p,pairs,ex,eb);$('#word-dialog').showModal();}
 async function startGarden(){
+ if(mode==='ended')$('.brand').click();
  if(transition||mode==='garden')return;
  music.start();
  garden.sounds.unlock();void garden.sounds.preload();
@@ -241,6 +244,7 @@ async function startGarden(){
 }
 async function startLesson(){
  if(transition||mode==='lesson')return;
+ if(mode==='ended')$('.brand').click();
  music.start();
  garden.sounds.stop();
  transition=true;stop();const epoch=viewEpoch,fromCover=mode==='cover';
@@ -262,6 +266,19 @@ async function turnLesson(direction){
  transition=true;lesson.pause();
  try{await turnPaper(direction);if(mode==='lesson'){scene?.finishLessonTurn();lesson.go(next);}}finally{transition=false;}
 }
+async function finishBook(){
+ if(transition||mode!=='lesson'||!lesson.finished)return;
+ transition=true;lesson.pause();mode='closing';
+ $('#close-book').hidden=true;lesson.leave();$('#reader').classList.add('book-ended');
+ $('.theatre').classList.remove('lesson-open');
+ try{
+  playPageTurn();await scene.closeBook(reducedMotion());mode='ended';
+  $('#ending-message').hidden=false;$('#ending-message').focus({preventScroll:true});
+  $('#ending-message').scrollIntoView({block:'nearest',behavior:reducedMotion()?'auto':'smooth'});
+ }finally{transition=false}
+}
+$('#close-book').onclick=()=>finishBook();
+$('#read-again').onclick=()=>$('.brand').click();
 document.addEventListener('gardenprogress',()=>{if(mode==='garden')$('#next').hidden=!(garden.state.done&&!garden.state.busy)});
 $('#cover').onclick=async()=>{
  if(mode!=='cover'||transition)return;
@@ -277,7 +294,7 @@ $('#next').onclick=async()=>{
  if(mode==='garden'){if(garden.state.done&&!garden.state.busy)await startLesson();return;}
  await enter(page+1);
  if(guide.complete('next')&&mode==='reader')autoplaySpread();
-};$('.brand').onclick=e=>{e.preventDefault();stop();garden.sounds.stop();lesson.leave();$('.theatre').classList.remove('lesson-open');mode='cover';
+};$('.brand').onclick=e=>{e.preventDefault();if(transition)return;$('#ending-message').hidden=true;$('#reader').classList.remove('book-ended');stop();garden.sounds.stop();lesson.leave();$('.theatre').classList.remove('lesson-open');mode='cover';
  $('#reader').hidden=$('#garden').hidden=$('#garden-tools').hidden=true;
  $('#reader').classList.remove('garden-reading');
  $('.theatre').classList.remove('garden-open');
@@ -344,10 +361,13 @@ function tick(now){
   lesson.frame(dt);
   const points=scene?.renderLesson(lesson.step,lesson.time,dt);
   if(points)lesson.place(points);
+  $('#close-book').hidden=!lesson.finished;
  }else if(mode==='garden'){
   const frame=garden.frame(now);
   const anchors=scene?.renderGarden(garden.state,frame,dt);
   garden.draw(frame,anchors);
+ }else if(mode==='ended'&&scene?.needsCoverDraw){
+  scene.needsCoverDraw=false;scene.camera.position.x=-3.1;scene.camera.lookAt(-3.1,.6,0);scene.camera.updateProjectionMatrix();scene.renderer.render(scene.scene,scene.camera);
  }else if(mode==='cover'&&scene){
   const button=$('#cover');
   const guided=button.classList.contains('guide-target');
@@ -425,6 +445,7 @@ $('#book-stage').onpointerup=e=>{
  const navigate=direction=>mode==='lesson'?turnLesson(direction):enter(page+direction);
  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)navigate(dx<0?1:-1);
  else if(Math.hypot(dx,dy)<12){
+  if(mode==='lesson'&&lesson.finished){void finishBook();return;}
   if(mode==='reader'){const role=scene?.actorAt(e.clientX,e.clientY);if(role){replayActor(role);return;}}
   navigate((e.clientX-r.left)/r.width<.35?-1:1);
  }

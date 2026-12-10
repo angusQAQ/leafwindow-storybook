@@ -59,3 +59,10 @@ test('an outgoing garden page cannot turn newly mounted lesson content upside do
  scene.lessonPaper.visible=true;scene.turnStart=performance.now()-700;
  scene.animateTurn();assert.equal(scene.lessonPaper.rotation.z,0);
 });
+
+test('closing is available only after the final narration has completed',()=>{
+ const lesson=fixture();assert.equal(lesson.finished,false);
+ lesson.step=4;lesson.time=lessonSteps[4].duration-1;lesson.playing=false;assert.equal(lesson.finished,false);
+ lesson.time=lessonSteps[4].duration;lesson.playing=true;assert.equal(lesson.finished,false);
+ lesson.playing=false;assert.equal(lesson.finished,true);
+});

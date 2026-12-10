@@ -291,3 +291,10 @@ body::before{filter:brightness(calc(1 - var(--story-night,0) * .29)) saturate(ca
 #garden-tools .tool{cursor:grab;user-select:none;-webkit-user-select:none}
 #garden-tools .tool:active{cursor:grabbing;translate:none}
 #garden-tools .tool img{pointer-events:none;-webkit-user-drag:none}
+
+.book-ended .speech-card,.book-ended .reading-controls{display:none}
+#close-book{display:block;max-width:94%;margin:14px auto;font-size:20px}
+#close-book[hidden],#ending-message[hidden]{display:none}
+#ending-message{max-width:760px;margin:12px auto 32px;padding:24px;text-align:center;border-radius:24px;background:#fff9e8;color:#294e32;border:2px solid #d4c6a5}
+#ending-message h2{font-size:30px;margin:0 0 12px}#ending-message p{font-size:21px;line-height:1.7}
+.book-ended #book-stage{height:clamp(220px,40svh,360px)}
