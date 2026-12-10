@@ -1,11 +1,11 @@
-import {LessonPaper} from './lesson-paper.js?v=storybook-20261209-12';
-import {GardenPaper} from './garden-paper.js?v=storybook-20261209-12';
-import {storyShots} from './story-shots.js?v=storybook-20261209-12';
-import {spreads} from './data.js?v=storybook-20261209-12';
+import {LessonPaper} from './lesson-paper.js?v=storybook-20261211-1';
+import {GardenPaper} from './garden-paper.js?v=storybook-20261211-1';
+import {storyShots} from './story-shots.js?v=storybook-20261211-1';
+import {spreads} from './data.js?v=storybook-20261211-1';
 import * as T from './vendor/three.module.js';
-import {cropPrint,loadGenerated,ensureSpreadAssets,loadImage,mapPrint,inkSample,printTexture} from './generated-assets.js?v=storybook-20261209-12';
-import {WholeActor} from './whole-actor.js?v=storybook-20261209-12';
-import {printedCard} from './printed-card.js?v=storybook-20261209-12';
+import {cropPrint,loadGenerated,ensureSpreadAssets,loadImage,mapPrint,inkSample,printTexture} from './generated-assets.js?v=storybook-20261211-1';
+import {WholeActor} from './whole-actor.js?v=storybook-20261211-1';
+import {printedCard} from './printed-card.js?v=storybook-20261211-1';
 import {Spring,smootherstep as ease} from './vendor/paper-motion.js';
 const paper='#fffaf0';
 const leafRib=new T.Vector3(-1,.68,0).normalize();
@@ -357,7 +357,7 @@ export class PaperScene{
   if(this.gardenPaper)this.gardenPaper.visible=false;
   this.world.visible=false;
   if(!this.lessonPaper){this.lessonPaper=new LessonPaper(this);this.book.add(this.lessonPaper);}
-  this.lessonPaper.visible=true;this.fold.reset(0);this.fold.target=1;this.nightAmount=0;this.tintDaylight();
+  this.lessonPaper.rotation.z=0;this.lessonPaper.visible=true;this.fold.reset(0);this.fold.target=1;this.nightAmount=0;this.tintDaylight();
  }
  renderLesson(step,time,dt){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -369,6 +369,11 @@ export class PaperScene{
   this.camera.zoom=portrait?1.0:1.08;this.camera.lookAt(0,1.2,0);this.camera.updateProjectionMatrix();
   this.animateTurn();this.renderer.render(this.scene,this.camera);
   return this.lessonPaper.hotspots(this.camera,this.host.clientWidth,this.host.clientHeight);
+ }
+ finishLessonTurn(){
+  if(this.turnLeaf){this.book.remove(this.turnLeaf);this.turnLeaf.geometry.dispose();this.turnLeaf.material.dispose();this.turnLeaf=null;}
+  if(this.lessonPaper){this.lessonPaper.rotation.z=0;this.lessonPaper.visible=true;}
+  this.fold.reset(0);this.fold.target=1;
  }
  beginTurn(direction=1){
   const edge=this.sheets[direction>0?1:0];
@@ -393,6 +398,9 @@ export class PaperScene{
    const along=Math.max(0,1-Math.abs(z-this.turnCurl.z)/3.4);
    const curl=this.turnCurl.lift*(1-progress)*Math.pow(u,6)*along*along;
    position.setXYZ(i,this.turnDirection*u*6.1*Math.cos(angle),.15+u*6.1*Math.sin(angle)+curl,z);
+  }
+  if(this.lessonPaper?.visible){
+   this.lessonPaper.rotation.z=this.turnDirection*Math.PI*progress;
   }
   position.needsUpdate=true;geometry.computeVertexNormals();
   if(progress===1){

@@ -23,3 +23,19 @@ test('a late speech result cannot restart a paused lesson',async()=>{
  const lesson=fixture();const id=lessonSteps[2].id;lesson.voice.manifest[id]={duration:18};let resolve;
  lesson.voice.play=()=>new Promise(r=>{resolve=r});const pending=lesson.play();lesson.pause();resolve(false);await pending;assert.equal(lesson.playing,false);
 });
+
+test('a completed lesson turn restores upright content and reopens its hinges',async()=>{
+ const {PaperScene}=await import('../scene.js');
+ const {Spring}=await import('../vendor/paper-motion.js');
+ const scene=Object.create(PaperScene.prototype);
+ scene.lessonPaper={rotation:{z:Math.PI},visible:true};
+ scene.fold=new Spring({value:0,hz:1.9,zeta:.58});
+ let removed=false,geometryDisposed=false,materialDisposed=false;
+ scene.turnLeaf={geometry:{dispose(){geometryDisposed=true}},material:{dispose(){materialDisposed=true}}};
+ scene.book={remove(){removed=true}};
+ scene.finishLessonTurn();
+ assert.equal(scene.lessonPaper.rotation.z,0);
+ assert.equal(scene.fold.target,1);
+ assert.equal(scene.turnLeaf,null);
+ assert.ok(removed&&geometryDisposed&&materialDisposed);
+});

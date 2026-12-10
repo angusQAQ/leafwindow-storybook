@@ -1,15 +1,14 @@
-import {GrassLesson} from './lesson.js?v=storybook-20261209-12';
-import {mountReadingGuide} from './reading-guide.js?v=storybook-20261209-12';
-import {spreads,words,tokenize} from './data.js?v=storybook-20261209-12';
-import {PaperScene} from './scene.js?v=storybook-20261209-12';
-import {VoicePlayer} from './audio.js?v=storybook-20261209-12';
-import {Garden} from './garden.js?v=storybook-20261209-12';
-import {mountMenu} from './menu.js?v=storybook-20261209-12';
-import {subscribeVolume} from './sound-settings.js?v=storybook-20261209-12';
-import {BackgroundMusic} from './music.js?v=storybook-20261209-12';
+import {GrassLesson} from './lesson.js?v=storybook-20261211-1';
+import {mountReadingGuide} from './reading-guide.js?v=storybook-20261211-1';
+import {spreads,words,tokenize} from './data.js?v=storybook-20261211-1';
+import {VoicePlayer} from './audio.js?v=storybook-20261211-1';
+import {Garden} from './garden.js?v=storybook-20261211-1';
+import {mountMenu} from './menu.js?v=storybook-20261211-1';
+import {subscribeVolume} from './sound-settings.js?v=storybook-20261211-1';
+import {BackgroundMusic} from './music.js?v=storybook-20261211-1';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let page=0,sentence=0,mode='cover',playing=false,demo=false,single=false,time=0,sentenceBase=0,scene,transition=false,viewEpoch=0;let toastTimer;
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3200)}
-const voice=await new VoicePlayer(reason=>{toast(reason==='blocked'?'請點一下播放鍵，開始聆聽。':'這段音訊暫時未能播放，請稍後重試。')}).init();const garden=new Garden(showWord,toast,()=>voice.stop());
+const voice=new VoicePlayer(reason=>{toast(reason==='blocked'?'請點一下播放鍵，開始聆聽。':'這段音訊暫時未能播放，請稍後重試。')});void voice.init();const garden=new Garden(showWord,toast,()=>voice.stop());
 const guide=mountReadingGuide(voice);
 const music=new BackgroundMusic(voice.audio,()=>toast('背景音樂暫時未能播放，請在選單中重新開啟。'));
 const lesson=new GrassLesson(voice,showWord,direction=>turnLesson(direction));
@@ -26,7 +25,7 @@ function playPageTurn(){
 let preparingScene;
 function prepareScene(){
  if(!preparingScene){
-  preparingScene=new PaperScene().init($('#book-stage')).then(value=>{
+  preparingScene=import('./scene.js?v=storybook-20261211-1').then(({PaperScene})=>new PaperScene().init($('#book-stage'))).then(value=>{
    scene=value;
    if(mode==='cover'){
     scene.closeCover();
@@ -99,6 +98,9 @@ async function enter(index){
    const cover=$('#cover');
    cover.classList.remove('edge-hover');
    cover.classList.add('opening');
+   displayStoryPage(index);
+   $('#scene-fallback').hidden=false;
+   $('#scene-fallback').textContent='正在展開立體書頁…';
    const prepared=await prepareScene();
    if(prepared){await scene.ensureSpread(index);await scene.openCover(reducedMotion());}
   }else if(mode==='reader'||mode==='garden'||mode==='lesson'){
@@ -260,7 +262,7 @@ async function turnLesson(direction){
  if(next<0){await startGarden();return;}
  if(next>=5)return;
  transition=true;lesson.pause();
- try{await turnPaper(direction);if(mode==='lesson')lesson.go(next);}finally{transition=false;}
+ try{await turnPaper(direction);if(mode==='lesson'){scene?.finishLessonTurn();lesson.go(next);}}finally{transition=false;}
 }
 document.addEventListener('gardenprogress',()=>{if(mode==='garden')$('#next').hidden=!(garden.state.done&&!garden.state.busy)});
 $('#cover').onclick=async()=>{
@@ -481,6 +483,5 @@ document.addEventListener('pointerdown',event=>{if(!event.target.closest('.page-
 document.addEventListener('keydown',event=>{if(!jumpList.hidden&&event.key==='Escape'){event.preventDefault();closePageJump(true)}});
 syncPageJump();
 renderText();
-prepareScene();
 // Read-only diagnostics for deterministic acceptance checks; no credentials or student data.
 window.storybook={get state(){return {page,sentence,time,playing,mode,gardenStep:garden.state.step,leafOrder:[...garden.state.order],leafCount:garden.state.count,lessonStep:lesson.step,lessonTime:lesson.time,lessonPlaying:lesson.playing,music:{enabled:music.enabled,playing:music.playing,volume:music.audio.volume,src:music.audio.currentSrc||music.audio.src,loop:music.audio.loop},audio:{playing:voice.playing,src:voice.audio.currentSrc||voice.audio.src,time:voice.time,duration:Number.isFinite(voice.duration)?voice.duration:null}}},get scene(){return scene}};

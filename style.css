@@ -271,3 +271,9 @@ body::before{filter:brightness(calc(1 - var(--story-night,0) * .29)) saturate(ca
 .volume-card input{height:38px;margin:0}
 .volume-card label{font-size:18px}
 .volume-card p{margin-top:4px}
+
+/* Keep the sun target prominent on phones and tablets as well as desktop. */
+.theatre.garden-open #sun{width:clamp(76px,12vw,116px);height:clamp(76px,12vw,116px)}
+#sun.ready{outline:4px solid #b35b19;outline-offset:5px;animation:sun-invite 1.2s ease-in-out infinite;overflow:visible}
+#sun.ready::after{content:attr(data-hint);position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff4bd;color:#66350d;border:2px solid #b35b19;border-radius:14px;padding:5px 12px;font-size:20px;font-weight:700}
+@keyframes sun-invite{50%{filter:drop-shadow(0 0 15px #ffc43d);scale:1.08}}

@@ -1,7 +1,7 @@
-import {pourPose,particlePoint} from './planting-motion.js?v=storybook-20261209-12';
-import {loadImage,cropPrint} from './generated-assets.js?v=storybook-20261209-12';
-import {GardenState} from './data.js?v=storybook-20261209-12';
-import {createGardenSounds} from './garden-sounds.js?v=storybook-20261209-12';
+import {pourPose,particlePoint} from './planting-motion.js?v=storybook-20261211-1';
+import {loadImage,cropPrint} from './generated-assets.js?v=storybook-20261211-1';
+import {GardenState} from './data.js?v=storybook-20261211-1';
+import {createGardenSounds} from './garden-sounds.js?v=storybook-20261211-1';
 
 const tools=['pot','soil','seed','fertilizer','water'];
 const names={pot:'花盆',soil:'泥土',seed:'種子',fertilizer:'肥料',water:'水壺',sun:'太陽'};
@@ -11,7 +11,7 @@ const hints={
  seed:'把種子拖進花盆，埋進泥土裏。',
  fertilizer:'把肥料拖到花盆口，撒一點肥料。',
  water:'把水壺拖到花盆口，鬆手澆水。',
- sun:'點左上角的太陽，讓植物曬曬太陽。'
+ sun:'請點擊發光的大太陽！讓植物曬曬太陽。'
 };
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 const smooth=p=>p*p*(3-2*p);
@@ -85,6 +85,8 @@ export class Garden {
   }
   this.sun.disabled=expected!=='sun'||this.state.busy;
   this.sun.classList.toggle('ready',!this.sun.disabled);
+  this.sun.setAttribute('aria-label',this.sun.disabled?'太陽':'請點擊太陽，讓植物曬曬太陽');
+  this.sun.dataset.hint='點擊太陽';
   const round=this.state.step>=3&&!this.state.done?'第'+(Math.floor((this.state.step-3)/3)+1)+'輪 · ':'';
   this.prompt.textContent=this.state.done?'開花了！點一片葉子學字。':round+hints[expected];
   document.querySelector('#garden-end').hidden=!this.state.done;

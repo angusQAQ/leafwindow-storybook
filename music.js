@@ -1,4 +1,4 @@
-import {getMusicVolume as getVolume,subscribeMusicVolume as subscribeVolume} from './sound-settings.js?v=storybook-20261209-12';
+import {getMusicVolume as getVolume,subscribeMusicVolume as subscribeVolume} from './sound-settings.js?v=storybook-20261211-1';
 const preference='leafwindow-music-enabled';
 export class BackgroundMusic{
  constructor(narration,onError=()=>{}){
