@@ -3,7 +3,7 @@ import {GrassLesson} from './lesson.js?v=storybook-20261211-4';
 import {mountReadingGuide} from './reading-guide.js?v=storybook-20261211-2';
 import {spreads,words,tokenize} from './data.js?v=storybook-20261211-2';
 import {VoicePlayer} from './audio.js?v=storybook-20261211-2';
-import {Garden} from './garden.js?v=storybook-20261211-3';
+import {Garden} from './garden.js?v=storybook-20261211-5';
 import {mountMenu} from './menu.js?v=storybook-20261211-2';
 import {subscribeVolume} from './sound-settings.js?v=storybook-20261211-2';
 import {BackgroundMusic} from './music.js?v=storybook-20261211-2';
@@ -26,7 +26,7 @@ function playPageTurn(){
 let preparingScene;
 function prepareScene(){
  if(!preparingScene){
-  preparingScene=import('./scene.js?v=storybook-20261211-4').then(({PaperScene})=>new PaperScene().init($('#book-stage'))).then(value=>{
+  preparingScene=import('./scene.js?v=storybook-20261211-5').then(({PaperScene})=>new PaperScene().init($('#book-stage'))).then(value=>{
    scene=value;
    if(mode==='cover'){
     scene.closeCover();

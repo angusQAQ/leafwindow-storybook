@@ -3,8 +3,8 @@ import {GardenPaper} from './garden-paper.js?v=storybook-20261211-2';
 import {storyShots} from './story-shots.js?v=storybook-20261211-2';
 import {spreads} from './data.js?v=storybook-20261211-2';
 import * as T from './vendor/three.module.js';
-import {cropPrint,loadGenerated,ensureSpreadAssets,loadImage,mapPrint,inkSample,printTexture} from './generated-assets.js?v=storybook-20261211-2';
-import {WholeActor} from './whole-actor.js?v=storybook-20261211-2';
+import {cropPrint,loadGenerated,ensureSpreadAssets,loadImage,mapPrint,inkSample,printTexture} from './generated-assets.js?v=storybook-20261211-5';
+import {WholeActor} from './whole-actor.js?v=storybook-20261211-5';
 import {printedCard} from './printed-card.js?v=storybook-20261211-2';
 import {Spring,smootherstep as ease} from './vendor/paper-motion.js';
 const paper='#fffaf0';
@@ -73,7 +73,7 @@ export class PaperScene{
  const ribbon=this.cut([[0,0],[.32,0],[.32,-.7],[.16,-.55],[0,-.7]],'#bc7953',this.book,.022);
  ribbon.rotation.x=-Math.PI/2;ribbon.position.set(4.5,-.07,3.56);
  this.projected=new T.Vector3();this.shotView=new T.Vector3(0,1.75,1);this.fold=new Spring({value:0,hz:1.9,zeta:.58});this.fold.target=1;
- this.resize=()=>{this.needsCoverDraw=true;const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;this.camera.aspect=w/h;const distance=Math.max(14.5,24/this.camera.aspect);this.camera.position.set(0,2+distance*.43,distance*.9);this.camera.updateProjectionMatrix();this.renderer.setSize(w,h,false)};this.observer=new ResizeObserver(this.resize);this.observer.observe(host);this.resize();this.setSpread(0);return this;}
+ this.resize=()=>{this.needsCoverDraw=true;const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;this.camera.aspect=w/h;const distance=Math.max(14.5,24/this.camera.aspect);this.camera.position.set(0,2+distance*.43,distance*.9);this.camera.updateProjectionMatrix();this.renderer.setSize(w,h,false)};this.observer=new ResizeObserver(this.resize);this.observer.observe(host);this.resize();this.setSpread(0,false);return this;}
  async ensureSpread(index){await ensureSpreadAssets(this.assets,index);if(index===7&&!this.moonPrint)this.moonPrint=cropPrint(this.assets.images['balcony-moon'],0,0,1,1);}
  makeHingedCover(title){
   const hinge=new T.Group();
@@ -254,7 +254,7 @@ export class PaperScene{
    windowGroup.add(panel);
   }
  }
- setSpread(index){if(this.lessonPaper)this.lessonPaper.visible=false;if(this.gardenPaper)this.gardenPaper.visible=false;this.index=index;
+ setSpread(index,render=true){if(this.lessonPaper)this.lessonPaper.visible=false;if(this.gardenPaper)this.gardenPaper.visible=false;this.index=index;
  const lines=spreads[index].sentences;
  this.cues=lines.reduce((ends,line)=>[...ends,ends.at(-1)+line.duration],[0]);
  if(this.world){this.book.remove(this.world);const shared=new Set([this.assets.paper,this.assets.cover,this.assets.pageEdges,this.assets.clay,this.assets.wood,this.assets.soil,...this.assets.environment,...this.assets.plant]);const released=new Set();this.world.traverse(o=>{o.geometry?.dispose();o.customDepthMaterial?.dispose();if(o.material){for(const m of(Array.isArray(o.material)?o.material:[o.material])){if(m.map&&!shared.has(m.map)&&!released.has(m.map)){m.map.dispose();released.add(m.map);}}}if(o.material){for(const m of(Array.isArray(o.material)?o.material:[o.material]))m.dispose();}});}this.world=new T.Group();this.book.add(this.world);this.world.position.y=.13;
@@ -330,7 +330,7 @@ export class PaperScene{
   this.pot.userData.leaves[0].add(this.hiddenShape);
  }
  this.notebook=index===8?this.makeSketchbook():null;
- this.damage=0;this.drawFrame(0,0,0);
+ this.damage=0;if(render)this.drawFrame(0,0,0);
  }
  hoverPage(clientX,clientY){
   for(const page of this.sheets)page.target=0;

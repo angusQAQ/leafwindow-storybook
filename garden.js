@@ -1,5 +1,5 @@
 import {pourPose,particlePoint} from './planting-motion.js?v=storybook-20261211-2';
-import {loadImage,cropPrint} from './generated-assets.js?v=storybook-20261211-2';
+import {loadImage,cropPrint,generatedImageURL} from './generated-assets.js?v=storybook-20261211-5';
 import {GardenState} from './data.js?v=storybook-20261211-2';
 import {createGardenSounds} from './garden-sounds.js?v=storybook-20261211-2';
 
@@ -41,7 +41,7 @@ export class Garden {
  }
  async loadPrints(){
   try{
-   const atlas=await loadImage('assets/generated/tools.webp');
+   const atlas=await loadImage(generatedImageURL('tools'));
    this.prints=Array.from({length:6},(_,i)=>cropPrint(atlas,i%3,Math.floor(i/3),3,2));
    this.iconURLs=this.prints.map(canvas=>canvas.toDataURL());
    this.sun.innerHTML='<img src="'+this.iconURLs[5]+'" alt="">';
