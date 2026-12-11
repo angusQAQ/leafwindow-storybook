@@ -106,3 +106,13 @@ Three.js 負責有紙厚的花盆、交叉紙莖、鉸鏈字葉與書頁；Canva
 網頁改用 `assets/runtime/` 的較小圖集，原始製作素材保留在 `assets/generated/`。可在裝有 Pillow 的製作環境執行 `python3 scripts/optimize-runtime.py` 重建。首輪圖集由 3,517,570 bytes 減至 1,910,380 bytes（約減少 46%）；恩恩的後續動作圖集延至需要的跨頁才下載。植物與環境裁切畫布重用，人物厚紙片只建立當前需要的姿勢並在同頁重用，啟動時不額外繪製尚未開啟的故事跨頁。HTML 預先請求立體場景模組，減少逐層等待。
 
 同一個本機 headless Chromium／軟體 WebGL 測試，首次可操作時間約由 5.8 秒降至 3.6 秒；這不是對真實裝置或網速的保證。仍需完成必要素材與封面首次繪製後才解除 loading，不會先進入空白閱讀頁。
+
+## Surge 固定網站
+
+新增固定網址：https://leafwindow-storybook.surge.sh/ 。原 GitHub Pages 網址保持不變，兩個網站都會在推送 `main` 後由 GitHub Actions 自動部署；部署成功前不能當作已上線。
+
+首次部署需要在 GitHub 專案的 **Settings → Secrets and variables → Actions** 新增 `SURGE_TOKEN` repository secret。使用對這個 Surge 網域有發布權限的帳戶，在自己的終端執行 `npx surge@0.59.0 login`，再執行 `npx surge@0.59.0 token` 取得 token，直接填入 GitHub secret；不要把 token、密碼或 `.netrc` 放入對話或 Git。CLI 使用 token 認證，不需要另外設定 `SURGE_LOGIN`。
+
+設定後，重新執行 **Test and deploy Surge** 工作流程。每次發布後會讀取 `deployment.json`，確認公開網站上的 commit 與本次推送相同。若網域已由其他 Surge 帳戶持有，需要該帳戶授權，不能改用另一個隨機網址代替。
+
+`python3 scripts/build-site.py /tmp/empty-output-directory` 可建立部署檔案。它保留程式、WebP／SVG 圖像、字體子集、音訊與授權，將製作用 PNG／JPEG／TTF 原檔留在 GitHub，減少上傳量。`CNAME` 僅寫入 Surge 部署目錄，不會更改 GitHub Pages 的網址設定。部署根目錄不包含帳號憑證、`.env`、測試工具或製作腳本。

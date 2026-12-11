@@ -1,0 +1,57 @@
+name: Test and deploy Surge
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: surge-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+      - name: Build static website
+        run: python3 scripts/build-site.py _site
+      - name: Check Surge authentication
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: |
+          if [ -z "$SURGE_TOKEN" ]; then
+            echo "::error::Add the SURGE_TOKEN repository secret with publishing access to leafwindow-storybook.surge.sh, then rerun this workflow."
+            exit 1
+          fi
+      - name: Publish fixed Surge domain
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+          NODE_USE_ENV_PROXY: '1'
+        run: npx --yes surge@0.59.0 _site leafwindow-storybook.surge.sh
+      - name: Verify published revision
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request
+          expected = os.environ['EXPECTED_COMMIT']
+          url = 'https://leafwindow-storybook.surge.sh/deployment.json?commit=' + expected
+          for attempt in range(10):
+              try:
+                  with urllib.request.urlopen(url, timeout=10) as response:
+                      actual = json.load(response)['commit']
+                  if actual == expected:
+                      break
+              except (OSError, ValueError, KeyError):
+                  pass
+              time.sleep(3)
+          else:
+              raise SystemExit('Surge did not serve the expected published commit.')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('Published and verified: https://leafwindow-storybook.surge.sh/\n')
+          PY
