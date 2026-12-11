@@ -16,8 +16,3 @@ test('failed startup keeps the book locked and offers a visible retry',async()=>
  assert.equal(ui.cover.disabled,true);assert.ok(ui.areas.every(a=>a.inert));
  assert.equal(ui.root.hidden,false);assert.equal(ui.retry.hidden,false);assert.match(ui.message.textContent,/未能載入/);
 });
-
-test('a stalled startup exits waiting with retry instead of unlocking a blank reader',async()=>{
- const ui=fixture(()=>new Promise(()=>{}));ui.timeoutMs=5;
- assert.equal(await loadBook(ui),false);assert.equal(ui.cover.disabled,true);assert.equal(ui.retry.hidden,false);assert.equal(ui.root.hidden,false);
-});

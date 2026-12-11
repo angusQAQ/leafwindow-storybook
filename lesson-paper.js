@@ -1,6 +1,6 @@
 import * as T from './vendor/three.module.js';
-import {printedCard} from './printed-card.js?v=storybook-20261211-6';
-import {lessonWords} from './lesson-data.js?v=storybook-20261211-6';
+import {printedCard} from './printed-card.js?v=storybook-20261211-2';
+import {lessonWords} from './lesson-data.js?v=storybook-20261211-2';
 const clamp=x=>Math.max(0,Math.min(1,x));
 const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
 /* PAPER SPEC: one last spread, cream #fffaf0 paper; green #526e45 ink,

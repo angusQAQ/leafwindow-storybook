@@ -1,6 +1,6 @@
 import * as T from './vendor/three.module.js';
-import {cropPrint,splitPrintedPieces} from './generated-assets.js?v=storybook-20261211-6';
-import {printedCard} from './printed-card.js?v=storybook-20261211-6';
+import {cropPrint,splitPrintedPieces} from './generated-assets.js?v=storybook-20261211-5';
+import {printedCard} from './printed-card.js?v=storybook-20261211-2';
 // One complete figure per frame. No head/limb pieces, joints, skinning or warping.
 export class WholeActor extends T.Group{
  constructor(kind,images,spread){

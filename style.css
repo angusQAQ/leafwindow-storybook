@@ -276,7 +276,7 @@ body::before{filter:brightness(calc(1 - var(--story-night,0) * .29)) saturate(ca
 .theatre.garden-open #sun{width:clamp(76px,12vw,116px);height:clamp(76px,12vw,116px)}
 #sun.ready{outline:4px solid #b35b19;outline-offset:5px;animation:sun-invite 1.2s ease-in-out infinite;overflow:visible}
 #sun.ready::after{content:attr(data-hint);position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff4bd;color:#66350d;border:2px solid #b35b19;border-radius:14px;padding:5px 12px;font-size:20px;font-weight:700}
-@keyframes sun-invite{50%{filter:drop-shadow(0 0 15px #ffc43d)}}
+@keyframes sun-invite{50%{filter:drop-shadow(0 0 15px #ffc43d);scale:1.08}}
 
 #book-loading{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:#efe7d7 url('assets/ui/paper.svg');color:#294e32}
 #book-loading[hidden]{display:none}
@@ -298,17 +298,3 @@ body::before{filter:brightness(calc(1 - var(--story-night,0) * .29)) saturate(ca
 #ending-message{max-width:760px;margin:12px auto 32px;padding:24px;text-align:center;border-radius:24px;background:#fff9e8;color:#294e32;border:2px solid #d4c6a5}
 #ending-message h2{font-size:30px;margin:0 0 12px}#ending-message p{font-size:21px;line-height:1.7}
 .book-ended #book-stage{height:clamp(220px,40svh,360px)}
-
-#navigation-status{position:fixed;bottom:18px;left:50%;translate:-50% 0;z-index:60;max-width:94vw;padding:12px 18px;border:2px solid #c8b98e;border-radius:18px;background:#fff9e8;color:#294e32;box-shadow:0 4px 18px #8b6e4f44;font-size:19px;text-align:center}#navigation-status[hidden]{display:none}
-/* Keep reading text outside the illustration rather than covering a character. */
-@media(min-width:701px){
- .theatre:not(.garden-open):not(.lesson-open){display:flex;flex-direction:column}
- .theatre:not(.garden-open):not(.lesson-open) #book-stage{width:100%;height:clamp(300px,55svh,560px);margin:0;order:0}
- .theatre:not(.garden-open):not(.lesson-open) .speech-card{position:relative;inset:auto;width:100%;order:1;margin:10px 0 12px;padding:14px 20px}
- .theatre:not(.garden-open):not(.lesson-open) .speech-card::after{display:none}
- body.cover-live .speech-card{display:none}
-}
-#reader.book-ended .theatre #book-stage{height:clamp(220px,40svh,360px)}
-@media(min-width:701px){.theatre.garden-open #book-stage{height:clamp(300px,49svh,540px)}}
-
-#book-stage{touch-action:pan-y}

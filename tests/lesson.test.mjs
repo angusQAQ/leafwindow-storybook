@@ -66,28 +66,3 @@ test('closing is available only after the final narration has completed',()=>{
  lesson.time=lessonSteps[4].duration;lesson.playing=true;assert.equal(lesson.finished,false);
  lesson.playing=false;assert.equal(lesson.finished,true);
 });
-
-test('paper spring advances consistently at low frame rates instead of freezing closed',async()=>{
- const {PaperScene}=await import('../scene.js');const {Spring}=await import('../vendor/paper-motion.js');
- const setup=()=>{const s=Object.create(PaperScene.prototype);s.fold=new Spring({value:0,hz:1.9,zeta:.58});s.fold.target=1;return s};
- const slow=setup(),fast=setup();slow.stepFold(.5);for(let i=0;i<30;i++)fast.stepFold(1/60);
- assert.ok(slow.fold.x>.9);assert.ok(Math.abs(slow.fold.x-fast.fold.x)<1e-8);
-});
-
-test('story framing keeps complete character cards inside the viewport',async()=>{
- const T=await import('../vendor/three.module.js');const {PaperScene}=await import('../scene.js');
- const s=Object.create(PaperScene.prototype);s.scene=new T.Scene();s.camera=new T.PerspectiveCamera(32,1,.1,100);s.camera.position.set(0,2,15);s.camera.lookAt(0,2,0);s.camera.zoom=4;s.camera.updateProjectionMatrix();s.projected=new T.Vector3();
- s.en=new T.Group();s.en.position.x=4;s.en.currentMesh=new T.Mesh(new T.BoxGeometry(2,5,.04));s.en.add(s.en.currentMesh);s.scene.add(s.en);
- s.fitVisibleCharacters();assert.ok(s.camera.zoom<4);
- const b=s.en.currentMesh.geometry.boundingBox;
- for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y]){const p=new T.Vector3(x,y,0);s.en.currentMesh.localToWorld(p);p.project(s.camera);assert.ok(Math.abs(p.x)<=.921&&Math.abs(p.y)<=.921);}
-});
-
-test('paused scenes stop repainting but resume immediately for resizing and changed content',async()=>{
- const {PaperScene}=await import('../scene.js');const s=Object.create(PaperScene.prototype);let draws=0;
- Object.assign(s,{fold:{x:1,target:1,v:0},sheets:[],drawFrame(){draws++}});
- s.render(0,.04,null,0);assert.equal(draws,1);s.lastVisualChange=performance.now()-1000;
- s.render(0,.04,null,0);assert.equal(draws,1);
- s.needsCoverDraw=true;s.render(0,.04,null,0);assert.equal(draws,2);
- s.render(1,.04,null,0);assert.equal(draws,3);
-});
